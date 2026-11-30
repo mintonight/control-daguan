@@ -77,13 +77,13 @@ test('202101 cascade closure produces the displayed ODE coefficients and negativ
   }
 });
 
-test('completed all-bank coverage reconciles 88 actual records with all 88 written without banning stem figures', () => {
+test('completed all-bank coverage reconciles 128 actual records with all 128 written without banning stem figures', () => {
   const counts=[],all=[];
-  for(let year=2016;year<=2026;year++) {
+  for(let year=2011;year<=2026;year++) {
     const records=JSON.parse(readFileSync(new URL(`../data-src/${year}/questions.json`,import.meta.url))).questions;
     counts.push(records.length);all.push(...records);
   }
-  assert.deepEqual(counts,[8,8,8,9,7,8,8,8,8,8,8]);assert.equal(all.length,88);
-  assert.equal(all.filter(r=>r.answer&&r.explanation).length,88);assert.equal(all.filter(r=>!r.answer&&!r.explanation).length,0);
+  assert.deepEqual(counts,[8,8,8,8,8,8,8,8,9,7,8,8,8,8,8,8]);assert.equal(all.length,128);
+  assert.equal(all.filter(r=>r.answer&&r.explanation).length,128);assert.equal(all.filter(r=>!r.answer&&!r.explanation).length,0);
   for(const row of all.filter(r=>r.answer)) for(const field of ['answer','explanation']) assert.doesNotMatch(row[field],/原答案|原解|原书|见原图解析|答案中的|即上述/);
 });

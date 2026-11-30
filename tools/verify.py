@@ -32,7 +32,7 @@ async def main():
     await t('#listBtn').click()
     ok('题单含重点题目', await t('#listPop button[data-list="featured"]').count() == 1, await t('#listPop').inner_text())
     await t('#listPop button[data-list="featured"]').click()
-    ok('选择题单: 切到重点题目', '重点题目 · 23 题' in await txt('#listName'), await txt('#listName'))
+    ok('选择题单: 切到重点题目', '重点题目 · 34 题' in await txt('#listName'), await txt('#listName'))
     ok('URL 同步 featured', 'list=featured' in pg.url, pg.url)
     feat_tops = ['建模','时域分析','根轨迹','频域分析','校正','离散系统','非线性系统','状态空间']
     feat_names = await pg.evaluate("()=>[...document.querySelectorAll('.tree > .node > .nm .t')].map(e=>e.textContent)")
@@ -41,7 +41,7 @@ async def main():
     await t('.node[data-path="建模"] .nm').click()
     ok('重点题目: 建模首题为 2023 第一题', '2023重大844 · 第一题' in await txt('.src'), await txt('.src'))
     await t('.node[data-path="校正"] .nm').click()
-    ok('重点题目: 原「其他点名」题归入专题（校正首题为 2016 第五题）', '2016重大844 · 第五题' in await txt('.src'), await txt('.src'))
+    ok('重点题目: 原「其他点名」题归入专题（校正首题为 2011 第六题）', '2011重大844 · 第六题' in await txt('.src'), await txt('.src'))
     await t('#listBtn').click(); await t('#listPop button[data-list="complete"]').click()
     ok('完整题库目录含重点题目分组', await t('.node[data-path="重点题目"]').count() == 1)
     await t('.node[data-path="重点题目"] > .tw').click()

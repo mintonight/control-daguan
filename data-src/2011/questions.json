@@ -1,0 +1,161 @@
+{
+  "year": 2011,
+  "contributor": "code Bot",
+  "questionPages": "4–7",
+  "answerPages": "58–67",
+  "questions": [
+    {
+      "no": 1,
+      "score": null,
+      "cats": [
+        "建模 / 机械系统 / 微分方程与传递函数"
+      ],
+      "stem": "机械系统如图所示，作用力 $F(t)$，弹性系数 $k_1$、$k_{12}$，阻尼系数 $f_1$，重物重量 $M_1$、$M_2$，重物位移 $y_1$、$y_2$，重力加速度 $g=9.8\\,\\mathrm{m/s^2}$。\n\n[[fig:1]]\n\n1、试列写系统的运动方程；\n\n2、在零初始条件下，求 $Y_2(s)$ 的表达式；",
+      "figures": [
+        "img/q2011-1-1.png"
+      ],
+      "answerImages": [
+        "img/a2011-1-1.png"
+      ],
+      "answer": "以下按自动控制建模惯例，以两重物的静平衡位置为位移 $y_1$、$y_2$ 的零点（向下为正），并将 $M_1$、$M_2$ 视为质量。\n\n1. 系统的运动方程为\n$$\\begin{cases}\nM_1\\ddot{y}_1+f_1\\dot{y}_1+(k_1+k_{12})y_1-k_{12}y_2=F(t),\\\\\nM_2\\ddot{y}_2+k_{12}(y_2-y_1)=0\n\\end{cases}$$\n（等价写作 $M_1\\ddot{y}_1+f_1\\dot{y}_1+k_1 y_1+M_2\\ddot{y}_2=F(t)$ 与 $M_2\\ddot{y}_2+k_{12}y_2=k_{12}y_1$）。\n\n2. 零初始条件下，$Y_2(s)$ 的表达式为\n$$Y_2(s)=\\frac{k_{12}}{\\Delta(s)}F(s),$$\n其中\n$$\\begin{aligned}\n\\Delta(s)&=M_1M_2s^4+f_1M_2s^3\\\\\n&\\quad+(k_1M_2+k_{12}M_1+k_{12}M_2)s^2\\\\\n&\\quad+f_1k_{12}s+k_1k_{12}.\n\\end{aligned}$$\n（注：若严格将题中“重量” $M_1$、$M_2$ 理解为重力而非质量，则将上式中的 $M_1$、$M_2$ 分别替换为 $M_1/g$、$M_2/g$ 即可。）",
+      "explanation": "**1．列写系统运动方程**\n\n取两重物的静平衡位置为位移 $y_1$、$y_2$ 的零点，规定竖直向下为正方向。静平衡时两重物的重力已被弹簧 $k_1$、$k_{12}$ 的初始静伸长所产生的弹力抵消，因此在增量运动方程中不再出现重力项。按通常约定将 $M_1$、$M_2$ 作为两重物质量，设 $y_1>y_2>0$ 且 $\\dot{y}_1>0$，分别对两重物列牛顿第二定律：\n\n- 对重物 $M_1$：受到向下的外力 $F(t)$、向上的弹簧恢复力 $k_1y_1$、向上的黏性阻尼力 $f_1\\dot{y}_1$ 以及弹簧 $k_{12}$ 施加的向上弹力 $k_{12}(y_1-y_2)$，故\n$$F(t)-k_1y_1-f_1\\dot{y}_1-k_{12}(y_1-y_2)=M_1\\ddot{y}_1.$$\n\n- 对重物 $M_2$：受到弹簧 $k_{12}$ 施加的向下弹力 $k_{12}(y_1-y_2)$，故\n$$k_{12}(y_1-y_2)=M_2\\ddot{y}_2.$$\n\n整理即得系统运动方程：\n$$\\begin{cases}\nM_1\\ddot{y}_1+f_1\\dot{y}_1+(k_1+k_{12})y_1-k_{12}y_2=F(t),\\\\\nM_2\\ddot{y}_2+k_{12}y_2-k_{12}y_1=0.\n\\end{cases}$$\n将第二式 $k_{12}(y_1-y_2)=M_2\\ddot{y}_2$ 代入第一式，亦可等价写作\n$$\\begin{cases}\nM_1\\ddot{y}_1+f_1\\dot{y}_1+k_1y_1+M_2\\ddot{y}_2=F(t),\\\\\nM_2\\ddot{y}_2+k_{12}y_2=k_{12}y_1.\n\\end{cases}$$\n\n**2．在零初始条件下求拉氏变换表达式**\n\n在零初始条件下对上述方程组作拉普拉斯变换：\n$$\\begin{cases}\n(M_1s^2+f_1s+k_1)Y_1(s)+M_2s^2Y_2(s)=F(s),\\\\\n(M_2s^2+k_{12})Y_2(s)=k_{12}Y_1(s).\n\\end{cases}$$\n由第二式解出 $Y_1(s)$：\n$$Y_1(s)=\\frac{M_2s^2+k_{12}}{k_{12}}Y_2(s).$$\n代入第一式并整理：\n$$\\begin{aligned}\nF(s)&=\\left[(M_1s^2+f_1s+k_1)\\frac{M_2s^2+k_{12}}{k_{12}}+M_2s^2\\right]Y_2(s)\\\\\n&=\\frac{(M_1s^2+f_1s+k_1)(M_2s^2+k_{12})+k_{12}M_2s^2}{k_{12}}Y_2(s).\n\\end{aligned}$$\n展开分子多项式：\n$$\\begin{aligned}\n\\Delta(s)&=(M_1s^2+f_1s+k_1)(M_2s^2+k_{12})+k_{12}M_2s^2\\\\\n&=M_1M_2s^4+f_1M_2s^3+(k_1M_2+k_{12}M_1+k_{12}M_2)s^2\\\\\n&\\quad+f_1k_{12}s+k_1k_{12}.\n\\end{aligned}$$\n从而得\n$$Y_2(s)=\\frac{k_{12}}{\\Delta(s)}F(s),$$\n即\n$$\\begin{aligned}\nY_2(s)&=\\frac{k_{12}}{M_1M_2s^4+f_1M_2s^3+(k_1M_2+k_{12}M_1+k_{12}M_2)s^2+f_1k_{12}s+k_1k_{12}}F(s).\n\\end{aligned}$$\n\n**说明：** 题干给出“重物重量 $M_1$、$M_2$”与 $g=9.8\\,\\mathrm{m/s^2}$。在静平衡位移坐标下静态重力已与弹簧初伸长抵消；若按严格力学单位制将 $M_1$、$M_2$ 理解为重量（单位 $\\mathrm{N}$），则质量为 $m_1=M_1/g$、$m_2=M_2/g$，将上述各式中 $M_1$、$M_2$ 替换为 $M_1/g$、$M_2/g$ 即可。",
+      "notes": "已核对：正确。原解按静平衡位置消除重力、以 $M_1,M_2$ 为质量列写运动方程并推导 $Y_2(s)$，结果正确（中间代入步有一处将小写 $k_{12}$ 写成大写 $K_{12}$ 的微小笔误，不影响结果）。另文字解析补充说明了题干“重量”及 $g=9.8\\,\\mathrm{m/s^2}$ 对应质量 $M_i/g$ 时的替换关系。",
+      "errataLevel": "ok"
+    },
+    {
+      "no": 2,
+      "score": null,
+      "cats": [
+        "建模 / 结构图化简",
+        "建模 / 信号流图与梅森公式"
+      ],
+      "stem": "系统动态结构如图，分别用等效变换法化简及梅森公式求取系统的传递函数 $\\dfrac{C(s)}{R(s)}$。\n\n[[fig:1]]",
+      "figures": [
+        "img/q2011-2-1.png"
+      ],
+      "answerImages": [
+        "img/a2011-2-1.png",
+        "img/a2011-2-2.png"
+      ],
+      "answer": "等效变换法与梅森公式求得系统的闭环传递函数均为\n$$\\frac{C(s)}{R(s)}=\\frac{G_1(s)G_2(s)G_3(s)+G_1(s)G_5(s)+G_1(s)G_2(s)G_3(s)G_5(s)}{1+G_2(s)G_3(s)+G_1(s)G_2(s)G_4(s)}.$$",
+      "explanation": "**一、等效变换法**\n\n1. **前移内环引出点消除交叉**：将位于 $G_3(s)$ 之后的负反馈引出点向左移至 $G_3(s)$ 之前（与 $G_4(s)$ 的引出点重合），同时在单位负反馈支路上串联环节 $G_3(s)$。\n\n2. **化简内反馈回路**：$G_2(s)$ 与反馈支路 $G_3(s)$ 构成负反馈回路，其等效传递函数为\n$$G_{\\mathrm{in}}(s)=\\frac{G_2(s)}{1+G_2(s)G_3(s)}.$$\n\n3. **前移外环引出点**：将位于 $G_{\\mathrm{in}}(s)$ 之后的 $G_4(s)$ 引出点向左移至 $G_{\\mathrm{in}}(s)$ 之前（与 $G_5(s)$ 的引出点重合），外反馈支路变为\n$$H_{\\mathrm{out}}(s)=G_{\\mathrm{in}}(s)G_4(s)=\\frac{G_2(s)G_4(s)}{1+G_2(s)G_3(s)}.$$\n\n4. **合并前向串联与并联**：\n\n- 左侧外环由前向通路 $G_1(s)$ 与负反馈 $H_{\\mathrm{out}}(s)$ 构成，其等效传递函数为\n$$\\begin{aligned}\n\\Phi_1(s)&=\\frac{G_1(s)}{1+G_1(s)\\cdot\\dfrac{G_2(s)G_4(s)}{1+G_2(s)G_3(s)}}\\\\\n&=\\frac{G_1(s)\\bigl[1+G_2(s)G_3(s)\\bigr]}{1+G_2(s)G_3(s)+G_1(s)G_2(s)G_4(s)}.\n\\end{aligned}$$\n\n- 右侧由 $G_{\\mathrm{in}}(s)G_3(s)$ 与前馈支路 $G_5(s)$ 正向并联构成，其等效传递函数为\n$$\\begin{aligned}\n\\Phi_2(s)&=\\frac{G_2(s)G_3(s)}{1+G_2(s)G_3(s)}+G_5(s)\\\\\n&=\\frac{G_2(s)G_3(s)+G_5(s)+G_2(s)G_3(s)G_5(s)}{1+G_2(s)G_3(s)}.\n\\end{aligned}$$\n\n5. **两段串联得总传递函数**：\n$$\\begin{aligned}\n\\frac{C(s)}{R(s)}&=\\Phi_1(s)\\Phi_2(s)\\\\\n&=\\frac{G_1(s)G_2(s)G_3(s)+G_1(s)G_5(s)+G_1(s)G_2(s)G_3(s)G_5(s)}{1+G_2(s)G_3(s)+G_1(s)G_2(s)G_4(s)}.\n\\end{aligned}$$\n\n**二、梅森公式法**\n\n1. **识别所有独立回路**：\n\n- 回路 $L_1=-G_1(s)G_2(s)G_4(s)$；\n\n- 回路 $L_2=-G_2(s)G_3(s)$。\n   两回路均经过第二个比较点与 $G_2(s)$，相互接触，不存在两两互不接触回路。故特征式为\n$$\\Delta=1-(L_1+L_2)=1+G_1(s)G_2(s)G_4(s)+G_2(s)G_3(s).$$\n\n2. **识别所有前向通路及余子式**：\n\n- 前向通路 $P_1=G_1(s)G_2(s)G_3(s)$：与 $L_1$、$L_2$ 均接触，故余子式 $\\Delta_1=1$；\n\n- 前向通路 $P_2=G_1(s)G_5(s)$：与 $L_1$ 接触，与 $L_2$ 不接触，故余子式 $\\Delta_2=1-L_2=1+G_2(s)G_3(s)$。\n\n3. **代入梅森公式**：\n$$\\begin{aligned}\n\\frac{C(s)}{R(s)}&=\\frac{P_1\\Delta_1+P_2\\Delta_2}{\\Delta}\\\\\n&=\\frac{G_1(s)G_2(s)G_3(s)+G_1(s)G_5(s)\\bigl[1+G_2(s)G_3(s)\\bigr]}{1+G_1(s)G_2(s)G_4(s)+G_2(s)G_3(s)}\\\\\n&=\\frac{G_1(s)G_2(s)G_3(s)+G_1(s)G_5(s)+G_1(s)G_2(s)G_3(s)G_5(s)}{1+G_2(s)G_3(s)+G_1(s)G_2(s)G_4(s)}.\n\\end{aligned}$$",
+      "notes": "文字答案与解析已修正笔误。原答案两种方法思路均正确，但在梅森公式最后一行分子第三项把 $G_1(s)G_2(s)G_3(s)G_5(s)$ 误印为 $C_1(s)G_2(s)G_3(s)G_5(s)$；此外等效变换法框图 ②–④ 中 $G_2(s)$ 等符号的括号缺失。原卷题干“化简结果化简”有印刷重复，录入时已顺句。"
+    },
+    {
+      "no": 3,
+      "score": null,
+      "cats": [
+        "时域分析 / 二阶系统性能指标",
+        "时域分析 / 稳态误差"
+      ],
+      "stem": "速度反馈系统如图所示。\n\n[[fig:1]]\n\n1、确定 $k_1$ 和 $k_2$ 之值，使系统阶跃响应超调量等于 $15\\%$，峰值时间等于 $0.8$ 秒；\n\n2、计算此时的调节时间 $t_s$；\n\n3、计算系统在 $r(t)=\\dfrac{1}{2}t^2$ 信号作用下的稳态误差 $e_{ss}$。（误差信号按输入端定义）",
+      "figures": [
+        "img/q2011-3-1.png"
+      ],
+      "answerImages": [
+        "img/a2011-3-1.png"
+      ],
+      "answer": "1. $\\zeta\\approx0.517$，$\\omega_n\\approx4.59\\,\\mathrm{rad/s}$，故 $k_1\\approx21.04$，$k_2\\approx0.178$（若按四舍五入值 $\\zeta\\approx0.52$、$\\omega_n\\approx4.59\\,\\mathrm{rad/s}$ 计算，则 $k_1\\approx21$、$k_2\\approx0.18$）。\n\n2. 衰减系数 $\\zeta\\omega_n=-\\ln(0.15)/0.8\\approx2.371\\,\\mathrm{s^{-1}}$。按常用二阶调节时间公式：\n\n- $\\Delta=\\pm5\\%$ 时，$t_s\\approx\\dfrac{3.5}{\\zeta\\omega_n}\\approx1.48\\,\\mathrm{s}$（按粗略式 $3/(\\zeta\\omega_n)$ 约为 $1.27\\,\\mathrm{s}$）；\n\n- $\\Delta=\\pm2\\%$ 时，$t_s\\approx\\dfrac{4.5}{\\zeta\\omega_n}\\approx1.90\\,\\mathrm{s}$（按粗略式 $4/(\\zeta\\omega_n)$ 约为 $1.69\\,\\mathrm{s}$）。\n\n3. 闭环稳定，按输入端定义的误差传递函数为 $\\Phi_e(s)=\\dfrac{s(s+1)}{s^2+(1+k_1k_2)s+k_1}$，系统为 I 型，在加速度输入 $r(t)=\\dfrac{1}{2}t^2$ 作用下的稳态误差 $e_{ss}=\\infty$。",
+      "explanation": "**1．求闭环传递函数并确定参数**\n\n由结构图，前向通路 $G(s)=\\dfrac{k_1}{s(s+1)}$，反馈通路 $H(s)=1+k_2s$，闭环传递函数为\n$$\\Phi(s)=\\frac{C(s)}{R(s)}=\\frac{G(s)}{1+G(s)H(s)}=\\frac{k_1}{s^2+(1+k_1k_2)s+k_1}.$$\n与典型二阶系统标准式 $\\dfrac{\\omega_n^2}{s^2+2\\zeta\\omega_ns+\\omega_n^2}$ 比较系数，得\n$$\\omega_n^2=k_1,\\qquad 2\\zeta\\omega_n=1+k_1k_2.$$\n\n由超调量 $\\sigma\\%=e^{-\\pi\\zeta/\\sqrt{1-\\zeta^2}}=0.15$，两端取自然对数：\n$$\\frac{\\pi\\zeta}{\\sqrt{1-\\zeta^2}}=-\\ln 0.15\\approx1.8971\\implies\\frac{\\zeta}{\\sqrt{1-\\zeta^2}}\\approx0.6039,$$\n解得阻尼比\n$$\\zeta=\\frac{0.6039}{\\sqrt{1+0.6039^2}}\\approx0.5169\\approx0.517.$$\n\n由峰值时间 $t_p=\\dfrac{\\pi}{\\omega_n\\sqrt{1-\\zeta^2}}=0.8\\,\\mathrm{s}$，解得无阻尼自然频率\n$$\\omega_n=\\frac{\\pi}{0.8\\sqrt{1-0.5169^2}}\\approx\\frac{3.1416}{0.8\\times0.8560}\\approx4.587\\,\\mathrm{rad/s}\\approx4.59\\,\\mathrm{rad/s}.$$\n\n由此求得参数 $k_1$、$k_2$：\n$$k_1=\\omega_n^2\\approx(4.587)^2\\approx21.04,$$\n$$\\zeta\\omega_n=\\frac{\\zeta}{\\sqrt{1-\\zeta^2}}\\cdot\\omega_n\\sqrt{1-\\zeta^2}=\\frac{-\\ln 0.15}{0.8}\\approx2.3714\\,\\mathrm{s^{-1}},$$\n$$k_2=\\frac{2\\zeta\\omega_n-1}{k_1}\\approx\\frac{4.7428-1}{21.0448}\\approx0.1778\\approx0.178.$$\n（若取中间舍入值 $\\zeta\\approx0.52$、$\\omega_n\\approx4.59$，则 $k_1\\approx21$、$k_2\\approx0.18$。）\n\n**2．计算调节时间**\n\n利用上述精确衰减系数 $\\zeta\\omega_n\\approx2.3714\\,\\mathrm{s^{-1}}$，按二阶欠阻尼系统常用调节时间公式：\n\n- 取 $\\Delta=\\pm5\\%$ 误差带：\n$$t_s\\approx\\frac{3.5}{\\zeta\\omega_n}\\approx\\frac{3.5}{2.3714}\\approx1.48\\,\\mathrm{s}$$\n（若按粗略式 $3/(\\zeta\\omega_n)$ 计算，约 $1.27\\,\\mathrm{s}$）；\n\n- 取 $\\Delta=\\pm2\\%$ 误差带：\n$$t_s\\approx\\frac{4.5}{\\zeta\\omega_n}\\approx\\frac{4.5}{2.3714}\\approx1.90\\,\\mathrm{s}$$\n（若按粗略式 $4/(\\zeta\\omega_n)$ 计算，约 $1.69\\,\\mathrm{s}$）。\n\n**3．计算加速度输入下的稳态误差**\n\n误差信号按输入端定义为 $E(s)=R(s)-(1+k_2s)C(s)$，因此误差传递函数为\n$$\\begin{aligned}\n\\Phi_e(s)&=\\frac{E(s)}{R(s)}=1-(1+k_2s)\\Phi(s)=\\frac{1}{1+G(s)H(s)}\\\\\n&=\\frac{s(s+1)}{s^2+(1+k_1k_2)s+k_1}.\n\\end{aligned}$$\n\n先判稳定性：闭环特征多项式 $D(s)=s^2+(1+k_1k_2)s+k_1$ 在 $k_1\\approx21.04>0$、$1+k_1k_2\\approx4.74>0$ 下各项系数全正，闭环渐近稳定。\n\n输入 $r(t)=\\dfrac{1}{2}t^2$ 的拉氏变换为 $R(s)=\\dfrac{1}{s^3}$，故\n$$E(s)=\\Phi_e(s)R(s)=\\frac{s+1}{s^2\\bigl[s^2+(1+k_1k_2)s+k_1\\bigr]}.$$\n因 $E(s)$ 在原点存在二重极点（系统开环传函 $G(s)H(s)=\\dfrac{k_1(1+k_2s)}{s(s+1)}$ 为 I 型系统，静态加速度误差系数 $K_a=0$），误差随时间发散，故\n$$e_{ss}=\\lim_{s\\to0}s\\,E(s)=\\lim_{s\\to0}\\frac{s+1}{s\\bigl[s^2+(1+k_1k_2)s+k_1\\bigr]}=\\infty.$$",
+      "notes": "文字答案与解析已修正笔误并提高计算精度。原解主要结论正确（按中间舍入 $\\zeta=0.52$、$\\omega_n=4.59$ 得 $k_1=21,k_2=0.18,t_s=1.47\\,\\mathrm{s}/1.89\\,\\mathrm{s}$），但存在三处印刷笔误：第 2 问 $2\\%$ 误差带公式分母将 $\\zeta\\omega_n$ 印成 $\\xi\\sigma_n$；第 3 问 ① 中分母将 $k_1(1+k_2s)$ 误印为 $k_1(1-k_1)$；第 3 问末行将 $\\Phi_e(s)$ 误写成 $\\phi(s)$。"
+    },
+    {
+      "no": 4,
+      "score": null,
+      "cats": [
+        "根轨迹 / 常规根轨迹绘制",
+        "时域分析 / 劳斯判据"
+      ],
+      "stem": "系统结构图如图。试概略绘制从 $0\\to+\\infty$ 变化时系统的闭环根轨迹图，确定系统稳定时的 $k$ 值范围。\n\n[[fig:1]]",
+      "figures": [
+        "img/q2011-4-1.png"
+      ],
+      "answerImages": [
+        "img/a2011-4-1.png",
+        "img/a2011-4-2.png"
+      ],
+      "answer": "1. 系统为正反馈且开环含因子 $(-s+1)=-(s-1)$，闭环特征方程化为标准 $180^\\circ$ 根轨迹形式：\n$$1+\\frac{k(s+1)}{(s-1)(s^2+6s+1)}=0\\qquad(k>0).$$\n\n- 等效开环极点：$p_1=1$，$p_2=-3+2\\sqrt{2}\\approx-0.172$，$p_3=-3-2\\sqrt{2}\\approx-5.828$；开环零点：$z_1=-1$；\n\n- 实轴根轨迹段：$[-5.83,-1]\\cup[-0.17,1]$；\n\n- 渐近线：$n-m=2$ 条，实轴交点 $\\sigma_a=-2$，倾角 $\\varphi_a=\\pm90^\\circ$；\n\n- 分离点：$d\\approx0.315$（对应 $k\\approx1.56$）；\n\n- 虚轴交点：$s_{1,2}=\\pm j$（对应临界增益 $k=6$，第三极点 $s_3=-5$）。\n\n2. 使闭环系统稳定的 $k$ 值范围为\n$$\\boxed{k\\in(6,+\\infty)}.$$",
+      "explanation": "**1．化为标准根轨迹特征方程**\n\n由结构图可知系统为**正反馈**，开环传递函数为\n$$G(s)H(s)=\\frac{k(s+1)}{(-s+1)(s^2+6s+1)}.$$\n正反馈系统的闭环特征方程为 $1-G(s)H(s)=0$，将 $(-s+1)=-(s-1)$ 代入得\n$$1-\\frac{k(s+1)}{-(s-1)(s^2+6s+1)}=0\\implies1+\\frac{k(s+1)}{(s-1)(s^2+6s+1)}=0.$$\n因此当 $k$ 从 $0\\to+\\infty$ 变化时，系统等价于等效开环传递函数\n$$G_{\\mathrm{eq}}(s)=\\frac{k(s+1)}{(s-1)(s^2+6s+1)}$$\n的常规（$180^\\circ$）根轨迹。\n\n**2．求根轨迹特征要素**\n\n- **开环极零点**：$n=3$，$m=1$。\n\n- 极点：$p_1=1$；由 $s^2+6s+1=0$ 得 $p_{2,3}=-3\\pm2\\sqrt{2}$，即 $p_2\\approx-0.172$，$p_3\\approx-5.828$；\n\n- 零点：$z_1=-1$。\n\n- **实轴上的根轨迹**：位于奇数个开环实极、零点右侧的区段为\n$$[-3-2\\sqrt{2},\\,-1]\\cup[-3+2\\sqrt{2},\\,1]\\approx[-5.83,-1]\\cup[-0.17,1].$$\n\n- **渐近线**：$n-m=2$ 条，\n$$\\sigma_a=\\frac{p_1+p_2+p_3-z_1}{n-m}=\\frac{1+(-3+2\\sqrt{2})+(-3-2\\sqrt{2})-(-1)}{2}=-2,$$\n$$\\varphi_a=\\frac{(2l+1)\\pi}{2}=\\pm90^\\circ\\quad(l=0,-1).$$\n\n- **分离点**：由 $\\sum\\dfrac{1}{d-p_i}=\\sum\\dfrac{1}{d-z_j}$ 得\n$$\\frac{1}{d-1}+\\frac{2d+6}{d^2+6d+1}=\\frac{1}{d+1},$$\n通分整理得\n$$d^3+4d^2+5d-2=0.$$\n该方程仅有唯一实根 $d\\approx0.315$，位于实轴根轨迹段 $[-0.172,1]$ 内，为有效分离点（对应 $k\\approx1.56$）。\n\n- **与虚轴交点及劳斯判据**：展开闭环特征方程\n$$D(s)=(s-1)(s^2+6s+1)+k(s+1)=s^3+5s^2+(k-5)s+(k-1)=0.$$\n列劳斯表：\n$$\\begin{array}{c|cc}\ns^3 & 1 & k-5\\\\\ns^2 & 5 & k-1\\\\\ns^1 & \\dfrac{5(k-5)-(k-1)}{5}=\\dfrac{4k-24}{5} & 0\\\\\ns^0 & k-1 &\n\\end{array}$$\n令 $s^1$ 行首项为零得临界增益 $k=6$。由 $s^2$ 行辅助方程\n$$5s^2+(k-1)=5s^2+5=0\\implies s_{1,2}=\\pm j.$$\n此时另一实极点为 $s_3=-5$（位于 $[-5.83,-1]$ 内）。\n\n**3．根轨迹走向与稳定范围**\n\n- **走向描述**：根轨迹共 $3$ 条分支。$p_3\\approx-5.83$ 处的一支沿实轴向右单调趋向零点 $z_1=-1$；$p_1=1$ 与 $p_2\\approx-0.17$ 处的两支相向运动，在 $d\\approx0.315$ 处分离进入复平面，随 $k$ 增大向左弯曲，于 $k=6$ 时经 $s_{1,2}=\\pm j$ 穿入左半平面，最终沿过 $\\sigma_a=-2$ 的 $\\pm90^\\circ$ 竖直渐近线趋向无穷远。\n\n- **稳定范围**：由劳斯表首列全为正的条件\n$$\\begin{cases}\n\\dfrac{4k-24}{5}>0\\implies k>6,\\\\\nk-1>0\\implies k>1,\n\\end{cases}$$\n取交集得闭环系统稳定的 $k$ 值范围为\n$$\\boxed{k\\in(6,+\\infty)}.$$",
+      "notes": "文字解析已补全并校核。原解的极零点、实轴段、渐近线、草图走向、临界值 $k=6$、虚轴交点 $\\pm j$ 及稳定范围 $k\\in(6,+\\infty)$ 均正确；但原解未显式写出正反馈 $1-G(s)H(s)=0$ 负负得正化为 $180^\\circ$ 根轨迹的过程，分离点数值写为 $0.32$（精确值约 $0.315$），且劳斯表 $s^0$ 行单元格留空（应填 $k-1$）。"
+    },
+    {
+      "no": 5,
+      "score": null,
+      "cats": [
+        "频域分析 / 奈氏判据"
+      ],
+      "stem": "最小相位系统的开环幅相特性曲线如图所示，图中曲线对应开环传递函数的增益 $K=50$，试确定使闭环系统稳定的 $K$ 值范围。\n\n[[fig:1]]",
+      "figures": [
+        "img/q2011-5-1.png"
+      ],
+      "answerImages": [
+        "img/a2011-5-1.png"
+      ],
+      "answer": "使闭环系统稳定的 $K$ 值范围为\n$$\\boxed{K\\in(0,10)\\cup(25,100)}.$$",
+      "explanation": "**1．确定开环右半平面极点数及判据形式**\n\n系统为最小相位系统，故开环右半平面极点数 $P=0$。由奈奎斯特稳定判据，闭环右半平面极点数为\n$$Z=P-2(N^+-N^-)=-2(N^+-N^-),$$\n其中 $N^+$ 为 $\\omega$ 从 $0^+$ 增至 $+\\infty$ 时开环幅相曲线**自上而下**穿越负实轴 $(-\\infty,-1)$ 的次数（正穿越），$N^-$ 为**自下而上**穿越 $(-\\infty,-1)$ 的次数（负穿越）。闭环系统渐近稳定的充要条件为 $Z=0$，即 $N^+-N^-=0$，且曲线不通过临界点 $(-1,j0)$。\n\n**2．读取给定曲线的负实轴穿越点与方向**\n\n观察题图（对应 $K_0=50$，曲线由第三象限 $\\omega=0_+$ 出发，最终于第二象限趋向原点，无大圆弧穿越负实轴），曲线依次与负实轴交于三点：\n\n- 在 $-5$ 处：**自下而上**穿越（负穿越）；\n\n- 在 $-2$ 处：**自上而下**穿越（正穿越）；\n\n- 在 $-0.5$ 处：**自下而上**穿越（负穿越）。\n\n**3．按临界点等效缩放法分段讨论**\n\n当增益变为 $K>0$ 时，开环幅相曲线各点坐标同比例缩放 $K/50$ 倍，等价于保持图中 $K_0=50$ 的曲线不动，将临界点 $(-1,j0)$ 移至等效点 $x_c=-\\dfrac{50}{K}$ 处，统计曲线在 $(-\\infty,x_c)$ 区间上的正、负穿越次数：\n\n1. 当 $x_c<-5$，即 $0<K<10$ 时：$(-\\infty,x_c)$ 内无穿越，$N^+=0$、$N^-=0$，故 $Z=0$，闭环**稳定**；\n\n2. 当 $x_c=-5$，即 $K=10$ 时：曲线通过临界点，系统**临界稳定**；\n\n3. 当 $-5<x_c<-2$，即 $10<K<25$ 时：仅 $-5$ 在 $(-\\infty,x_c)$ 内（负穿越），$N^+=0$、$N^-=1$，故 $Z=2$，闭环**不稳定**；\n\n4. 当 $x_c=-2$，即 $K=25$ 时：曲线通过临界点，系统**临界稳定**；\n\n5. 当 $-2<x_c<-0.5$，即 $25<K<100$ 时：$-5$（负穿越）与 $-2$（正穿越）在 $(-\\infty,x_c)$ 内，$N^+=1$、$N^-=1$，故 $Z=0$，闭环**稳定**；\n\n6. 当 $x_c=-0.5$，即 $K=100$ 时：曲线通过临界点，系统**临界稳定**；\n\n7. 当 $-0.5<x_c<0$，即 $K>100$ 时：$-5$（负）、$-2$（正）、$-0.5$（负）均在 $(-\\infty,x_c)$ 内，$N^+=1$、$N^-=2$，故 $Z=2$，闭环**不稳定**。\n\n综上所述，使闭环系统稳定的 $K$ 值范围为\n$$\\boxed{K\\in(0,10)\\cup(25,100)}.$$",
+      "notes": "文字解析已重整推导。原解最终稳定范围 $K\\in(0,10)\\cup(25,100)$ 正确，但中间分段推导有多处穿越计数与概念错误：② 将 $K$ 增大 $2$ 倍（$K=100$）时曲线恰过临界点应为临界稳定（$K>100$ 才是 $N^+=1,N^-=2,Z=2$）；④ 将 $K$ 缩小 $5$ 倍（$K=10$）时 $-2$ 变为 $-0.4>-1$，此时应为 $N^+=0,N^-=1/2$ 而非 $N^+=1/2,N^-=1$；且 ③④ 将临界稳定写作 $Z=1$ 亦不妥。"
+    },
+    {
+      "no": 6,
+      "score": null,
+      "cats": [
+        "校正 / 串联滞后校正",
+        "频域分析 / Bode 图绘制",
+        "频域分析 / 截止频率与相角裕度"
+      ],
+      "stem": "已知单位负反馈最小相位系统的固有部分的对数幅频特性 $L_0(\\omega)$ 和串联校正装置的对数幅频特性 $L_C(\\omega)$，如图所示。\n\n[[fig:1]]\n\n1、求出相应的传递函数 $G_0(s)$ 和 $G_C(s)$；\n\n2、画出校正后系统的对数幅频特性 $L(\\omega)$ 和对数相频特性 $\\varphi(\\omega)$\n\n3、求出校正后系统的开环传递函数 $G(s)$；\n\n4、求出系统校正前后的相角裕量，并分析校正装置 $G_C(s)$ 对系统的作用。",
+      "figures": [
+        "img/q2011-6-1.png"
+      ],
+      "answerImages": [
+        "img/a2011-6-1.png",
+        "img/a2011-6-2.png",
+        "img/a2011-6-3.png"
+      ],
+      "answer": "1. $G_0(s)=\\dfrac{20}{s(0.1s+1)}$，$G_C(s)=\\dfrac{s+1}{10s+1}$。\n\n2. 校正后对数幅频渐近线转折频率依次为 $0.1,1,10\\,\\mathrm{rad/s}$，各段斜率依次为 $-20,-40,-20,-40\\,\\mathrm{dB/dec}$，在 $\\omega=0.1,1,10\\,\\mathrm{rad/s}$ 处纵坐标分别为 $46\\,\\mathrm{dB}$、$6\\,\\mathrm{dB}$、$-14\\,\\mathrm{dB}$，渐近线在 $\\omega_c'=2\\,\\mathrm{rad/s}$ 处过 $0\\,\\mathrm{dB}$；相频曲线 $\\varphi(\\omega)=-90^\\circ-\\arctan(10\\omega)+\\arctan\\omega-\\arctan(0.1\\omega)$ 从 $-90^\\circ$ 出发，先降至约 $-146.7^\\circ$（$\\omega\\approx0.32$），再回升至约 $-123.3^\\circ$（$\\omega\\approx3.16$），最终趋于 $-180^\\circ$。\n\n3. 校正后系统开环传递函数为\n$$G(s)=G_0(s)G_C(s)=\\frac{20(s+1)}{s(10s+1)(0.1s+1)}.$$\n\n4. 按幅频渐近线估算：校正前 $\\omega_{c0}\\approx14.14\\,\\mathrm{rad/s}$、$\\gamma_0\\approx35.26^\\circ$；校正后 $\\omega_c'=2\\,\\mathrm{rad/s}$、$\\gamma'\\approx54.99^\\circ$（精确幅频曲线校核：校正前 $\\omega_{c0}\\approx12.50\\,\\mathrm{rad/s}$、$\\gamma_0\\approx38.67^\\circ$；校正后 $\\omega_c'\\approx2.15\\,\\mathrm{rad/s}$、$\\gamma'\\approx55.60^\\circ$）。$G_C(s)$ 为串联滞后校正装置，保持低频增益（稳态精度）不变，利用高频衰减使截止频率左移，从而显著增大相角裕度、减小超调量并改善高频抗噪能力，代价是带宽变窄、动态响应变慢。",
+      "explanation": "**1．由渐近对数幅频特性求传递函数**\n\n- **固有部分** $G_0(s)$：$L_0(\\omega)$ 低频段斜率为 $-20\\,\\mathrm{dB/dec}$，说明含一个积分环节；在 $\\omega=10\\,\\mathrm{rad/s}$ 处斜率由 $-20$ 变为 $-40\\,\\mathrm{dB/dec}$，对应一个惯性环节 $\\dfrac{1}{0.1s+1}$。因系统为最小相位系统，设\n$$G_0(s)=\\frac{K_0}{s(0.1s+1)}.$$\n由图知低频段在 $\\omega=1\\,\\mathrm{rad/s}$ 处幅值为 $26\\,\\mathrm{dB}$，故\n$$20\\lg K_0=26\\implies K_0=10^{1.3}\\approx19.95\\approx20,$$\n从而\n$$G_0(s)=\\frac{20}{s(0.1s+1)}.$$\n\n- **串联校正装置** $G_C(s)$：$L_C(\\omega)$ 在 $\\omega<0.1\\,\\mathrm{rad/s}$ 时为 $0\\,\\mathrm{dB}$（直流增益为 $1$），在 $\\omega=0.1\\,\\mathrm{rad/s}$ 处下折为 $-20\\,\\mathrm{dB/dec}$（极点 $10s+1$），在 $\\omega=1\\,\\mathrm{rad/s}$ 处上折回 $0\\,\\mathrm{dB/dec}$（零点 $s+1$，高频衰减 $-20\\,\\mathrm{dB}$）。故\n$$G_C(s)=\\frac{s+1}{10s+1}.$$\n\n**2．绘制校正后系统的对数频率特性**\n\n将 $L_0(\\omega)$ 与 $L_C(\\omega)$ 逐点叠加，即得校正后系统对数幅频渐近线 $L(\\omega)$：\n\n- **转折频率**：$\\omega_1=0.1\\,\\mathrm{rad/s}$、$\\omega_2=1\\,\\mathrm{rad/s}$、$\\omega_3=10\\,\\mathrm{rad/s}$；\n\n- **各段斜率与关键点**：\n\n- $0<\\omega<0.1$：斜率 $-20\\,\\mathrm{dB/dec}$，$L(0.1)=20\\lg(20/0.1)\\approx46.02\\,\\mathrm{dB}$；\n\n- $0.1<\\omega<1$：斜率 $-40\\,\\mathrm{dB/dec}$，$L(1)=46.02-40\\approx6.02\\,\\mathrm{dB}$；\n\n- $1<\\omega<10$：斜率 $-20\\,\\mathrm{dB/dec}$，该段渐近幅值 $|G(j\\omega)|_a=\\dfrac{20\\omega}{\\omega\\cdot10\\omega}=\\dfrac{2}{\\omega}$，故在 $\\omega_c'=2\\,\\mathrm{rad/s}$ 处穿越 $0\\,\\mathrm{dB}$ 线，$L(10)=6.02-20\\approx-13.98\\,\\mathrm{dB}$；\n\n- $\\omega>10$：斜率 $-40\\,\\mathrm{dB/dec}$。\n\n- **相频特性** $\\varphi(\\omega)$：\n$$\\varphi(\\omega)=-90^\\circ-\\arctan(10\\omega)+\\arctan\\omega-\\arctan(0.1\\omega).$$\n结合 $\\varphi(0^+)=-90^\\circ$、$\\varphi(+\\infty)=-180^\\circ$，计算特征频率处相角描点作图：\n$$\\begin{array}{c|rrrrrr}\n\\omega\\ (\\mathrm{rad/s}) & 0.1 & 0.316 & 1 & 2 & 3.16 & 10\\\\\n\\varphi(\\omega) & -129.9^\\circ & -146.7^\\circ & -135.0^\\circ & -125.0^\\circ & -123.3^\\circ & -140.1^\\circ\n\\end{array}$$\n注意 $\\varphi(\\omega)$ 并非单调下降：在 $0.1\\sim1\\,\\mathrm{rad/s}$ 附近因滞后环节极点先出现相角低谷（约 $-146.7^\\circ$），随后因零点 $\\omega=1\\,\\mathrm{rad/s}$ 回升并在 $\\omega\\approx3.16\\,\\mathrm{rad/s}$ 处达到极大值（约 $-123.3^\\circ$），最后再降至 $-180^\\circ$。\n\n**3．求校正后系统的开环传递函数**\n\n$$G(s)=G_0(s)G_C(s)=\\frac{20(s+1)}{s(10s+1)(0.1s+1)}.$$\n\n**4．计算校正前后的相角裕量并分析校正作用**\n\n按幅频渐近线估算截止频率与相角裕量：\n\n- **校正前**：在 $\\omega>10$ 段，$|G_0(j\\omega)|_a=\\dfrac{20}{\\omega\\cdot0.1\\omega}=\\dfrac{200}{\\omega^2}=1$，得\n$$\\omega_{c0}=10\\sqrt{2}\\approx14.14\\,\\mathrm{rad/s},$$\n$$\\gamma_0=180^\\circ+\\bigl[-90^\\circ-\\arctan(0.1\\omega_{c0})\\bigr]=90^\\circ-\\arctan\\sqrt{2}\\approx35.26^\\circ.$$\n\n- **校正后**：在 $1<\\omega<10$ 段，$|G(j\\omega)|_a=\\dfrac{2}{\\omega}=1$，得 $\\omega_c'=2\\,\\mathrm{rad/s}$，\n$$\\begin{aligned}\n\\varphi(2)&=-90^\\circ-\\arctan 20+\\arctan 2-\\arctan 0.2\\\\\n&\\approx-90^\\circ-87.14^\\circ+63.43^\\circ-11.31^\\circ=-125.01^\\circ,\n\\end{aligned}$$\n$$\\gamma'=180^\\circ+\\varphi(2)\\approx54.99^\\circ.$$\n（若按精确幅频方程 $|G_0(j\\omega)|=1$ 与 $|G(j\\omega)|=1$ 校核，则校正前 $\\omega_{c0}\\approx12.50\\,\\mathrm{rad/s}$、$\\gamma_0\\approx38.67^\\circ$，校正后 $\\omega_c'\\approx2.15\\,\\mathrm{rad/s}$、$\\gamma'\\approx55.60^\\circ$。）\n\n- **校正装置作用分析**：$G_C(s)=\\dfrac{s+1}{10s+1}$ 属于**串联滞后校正装置**。\n\n1. $G_C(0)=1$，不降低系统型别与开环速度增益（$K_v=20$ 不变），**保持稳态精度不变**；\n\n2. 利用中高频 $-20\\,\\mathrm{dB}$ 衰减特性使截止频率大幅左移（由 $14.14\\,\\mathrm{rad/s}$ 降至 $2\\,\\mathrm{rad/s}$），避开固有惯性环节在高频段产生的大相角滞后，使相角裕度由 $35.26^\\circ$ 提高至 $54.99^\\circ$，从而**提高相对稳定性、减小超调量，并增强高频噪声抑制能力**；\n\n3. 代价是截止频率降低导致系统带宽变窄，**动态响应速度变慢、调节时间延长**。",
+      "notes": "文字解析已修正相频走势并补全校正作用分析。原解的 $G_0(s)$、$G_C(s)$、$G(s)$、幅频渐近线以及按折线算得的 $\\omega_{c0}=14.14$、$\\gamma_0=35.26^\\circ$、$\\omega_c'=2$、$\\gamma'=54.99^\\circ$ 均正确；但原图第 2 问相频曲线 $\\varphi(\\omega)$ 误画成从 $-90^\\circ$ 到 $-180^\\circ$ 单调下降（实际应先降至 $\\omega\\approx0.32$ 处的约 $-146.7^\\circ$，再回升至 $\\omega\\approx3.16$ 处的约 $-123.3^\\circ$，最后趋于 $-180^\\circ$）。此外原图第 4 问首句“由 2 得”误印为“由 $z$ 得”，且相角符号写成了 $x'(\\omega)$。"
+    },
+    {
+      "no": 7,
+      "score": null,
+      "cats": [
+        "非线性系统 / 描述函数法 / 自振分析",
+        "非线性系统 / 相平面法"
+      ],
+      "stem": "非线性系统结构图如图所示，其中 $K>0$，$T\\ge0$，$M=2$。\n\n[[fig:1]]\n\n1、当 $T=0$ 时，写出 $e-\\dot{e}$ 平面上相轨迹的等倾线方程；\n\n2、当 $T>0$ 时，用描述函数法说明系统必然存在自持振荡，并确定系统稳定振荡时 $x(t)$ 的振幅和频率；\n\n3、使系统稳定振荡时输出 $c(t)$ 处的振幅 $A_c=\\sqrt{3}$，频率 $\\omega_c=\\sqrt{2}\\,\\mathrm{rad/s}$，确定 $K$ 与 $T$ 数值。（注：理想继电器特性的描述函数 $N(A)=\\dfrac{4M}{\\pi A}$。）",
+      "figures": [
+        "img/q2011-7-1.png"
+      ],
+      "answerImages": [
+        "img/a2011-7-1.png",
+        "img/a2011-7-2.png"
+      ],
+      "answer": "1. 当 $T=0$ 时，设相轨迹斜率为常数 $\\alpha=\\dfrac{\\mathrm{d}\\dot{e}}{\\mathrm{d}e}$，则相轨迹方程与等倾线方程为：\n\n- $e>0$ 区域：$\\dfrac{\\mathrm{d}\\dot{e}}{\\mathrm{d}e}=\\dfrac{-2K-2\\dot{e}}{\\dot{e}}=\\alpha$，等倾线方程为 $\\dot{e}=-\\dfrac{2K}{\\alpha+2}\\ (\\alpha\\ne-2)$；\n\n- $e<0$ 区域：$\\dfrac{\\mathrm{d}\\dot{e}}{\\mathrm{d}e}=\\dfrac{2K-2\\dot{e}}{\\dot{e}}=\\alpha$，等倾线方程为 $\\dot{e}=\\dfrac{2K}{\\alpha+2}\\ (\\alpha\\ne-2)$。\n\n2. 当 $T>0$ 时，线性部分 $G(j\\omega)$ 必在 $\\omega=\\sqrt{\\dfrac{2}{T}}$ 处穿越负实轴 $-\\dfrac{KT}{4T+2}<0$，与遍布整个负实轴的 $-\\dfrac{1}{N(A)}=-\\dfrac{\\pi A}{8}$ 必有唯一交点；且随 $A$ 增大 $-\\dfrac{1}{N(A)}$ 由被包围的不稳定区穿入稳定区，故系统**必然存在稳定的自持振荡**。此时 $x(t)$ 的自振频率与振幅为\n$$\\omega=\\sqrt{\\frac{2}{T}}\\,\\mathrm{rad/s},\\qquad A_x=\\frac{4KT}{\\pi(1+2T)}.$$\n\n3. 由 $\\omega_c=\\sqrt{2}\\,\\mathrm{rad/s}$ 和 $A_c=\\sqrt{3}$ 解得\n$$\\boxed{T=1,\\qquad K=\\frac{3\\pi}{4}\\approx2.356.}$$",
+      "explanation": "**1．求相平面等倾线方程**\n\n当 $T=0$ 时，惯性环节退化为 $1$，故 $x(t)=e(t)$。因参考输入 $r(t)=0$，有 $e(t)=-c(t)$，$\\dot{e}=-\\dot{c}$，$\\ddot{e}=-\\ddot{c}$。线性对象 $\\dfrac{C(s)}{M(s)}=\\dfrac{K}{s(s+2)}$ 对应的微分方程为\n$$\\ddot{c}+2\\dot{c}=Km(t)\\implies\\ddot{e}+2\\dot{e}=-Km(t).$$\n理想继电器（$M=2$）的输出为 $m(t)=2$（$e>0$）与 $m(t)=-2$（$e<0$），因此分区域得到：\n$$\\ddot{e}+2\\dot{e}=\\begin{cases}\n-2K, & e>0\\quad(\\text{I 区}),\\\\\n2K, & e<0\\quad(\\text{II 区}).\n\\end{cases}$$\n利用 $\\ddot{e}=\\dot{e}\\dfrac{\\mathrm{d}\\dot{e}}{\\mathrm{d}e}$，令相轨迹斜率为常数 $\\alpha=\\dfrac{\\mathrm{d}\\dot{e}}{\\mathrm{d}e}$：\n\n- **I 区**（$e>0$）：\n$$\\frac{\\mathrm{d}\\dot{e}}{\\mathrm{d}e}=\\frac{-2K-2\\dot{e}}{\\dot{e}}=\\alpha\\implies\\dot{e}=-\\frac{2K}{\\alpha+2}\\quad(\\alpha\\ne-2);$$\n\n- **II 区**（$e<0$）：\n$$\\frac{\\mathrm{d}\\dot{e}}{\\mathrm{d}e}=\\frac{2K-2\\dot{e}}{\\dot{e}}=\\alpha\\implies\\dot{e}=\\frac{2K}{\\alpha+2}\\quad(\\alpha\\ne-2).$$\n可见两区域内的等倾线均为平行于 $e$ 轴的水平直线。\n\n**2．用描述函数法证明自振并求振幅与频率**\n\n当 $T>0$ 时，以继电器输入 $x(t)$、输出 $m(t)$ 为断点，闭环回路中的等效线性部分传递函数为\n$$G(s)=\\frac{K}{s(s+2)(Ts+1)}.$$\n其频率特性为\n$$G(j\\omega)=\\frac{K}{j\\omega(j\\omega+2)(jT\\omega+1)}=\\frac{K}{-\\omega^2(1+2T)+j\\omega(2-T\\omega^2)},$$\n幅频与相频分别为\n$$|G(j\\omega)|=\\frac{K}{\\omega\\sqrt{4+\\omega^2}\\sqrt{1+T^2\\omega^2}},\\qquad\\varphi(\\omega)=-90^\\circ-\\arctan\\frac{\\omega}{2}-\\arctan(T\\omega).$$\n\n- **分析线性部分频率特性曲线**：当 $\\omega\\to0^+$ 时，$|G(j\\omega)|\\to\\infty$、$\\varphi(\\omega)\\to-90^\\circ$（实部趋于 $-\\dfrac{K(1+2T)}{4}<0$，位于第三象限）；当 $\\omega\\to+\\infty$ 时，$|G(j\\omega)|\\to0$、$\\varphi(\\omega)\\to-270^\\circ$。令虚部为零（即 $\\varphi(\\omega)=-180^\\circ$）：\n$$2-T\\omega^2=0\\implies\\omega=\\sqrt{\\frac{2}{T}}\\,\\mathrm{rad/s}.$$\n此时 $G(j\\omega)$ 穿越负实轴，穿越点坐标为\n$$G\\!\\left(j\\sqrt{\\frac{2}{T}}\\right)=-\\frac{K}{\\dfrac{2}{T}(1+2T)}=-\\frac{KT}{2(1+2T)}=-\\frac{KT}{4T+2}<0.$$\n\n- **分析负倒描述函数曲线**：$M=2$ 时，$N(A)=\\dfrac{4M}{\\pi A}=\\dfrac{8}{\\pi A}$，故\n$$-\\frac{1}{N(A)}=-\\frac{\\pi A}{8}.$$\n当 $A$ 从 $0^+$ 增至 $+\\infty$ 时，$-\\dfrac{1}{N(A)}$ 沿整个负实轴从 $0^-$ 移向 $-\\infty$。\n\n- **自振存在性与稳定性判断**：对任意 $K>0$、$T>0$，穿越点 $-\\dfrac{KT}{4T+2}$ 恒在负实轴上，故两曲线必有唯一交点；在交点处，随着 $A$ 增大，$-\\dfrac{1}{N(A)}$ 从被 $G(j\\omega)$ 曲线包围的不稳定区域（右侧）穿入不被包围的稳定区域（左侧），故该交点对应**稳定的自持振荡**。\n\n- **求自振频率与振幅**：由谐波平衡条件 $G(j\\omega)=-\\dfrac{1}{N(A_x)}$，得\n$$\\omega=\\sqrt{\\frac{2}{T}}\\,\\mathrm{rad/s},$$\n$$\\frac{\\pi A_x}{8}=\\frac{KT}{4T+2}\\implies A_x=\\frac{8KT}{\\pi(4T+2)}=\\frac{4KT}{\\pi(1+2T)}.$$\n\n**3．由输出处振幅与频率求系统参数**\n\n已知稳定自振频率 $\\omega_c=\\sqrt{2}\\,\\mathrm{rad/s}$，由 $\\omega_c=\\sqrt{\\dfrac{2}{T}}=\\sqrt{2}$ 直接解得\n$$T=1.$$\n\n因 $r(t)=0$，信号满足 $X(s)=-\\dfrac{1}{Ts+1}C(s)$，在基波频率 $\\omega_c=\\sqrt{2}\\,\\mathrm{rad/s}$、$T=1$ 下，$x(t)$ 与 $c(t)$ 的振幅关系为\n$$A_x=\\left|\\frac{1}{jT\\omega_c+1}\\right|A_c=\\frac{A_c}{\\sqrt{1+(T\\omega_c)^2}}=\\frac{\\sqrt{3}}{\\sqrt{1+2}}=1.$$\n将 $T=1$ 与 $A_x=1$ 代入第 2 问振幅公式 $A_x=\\dfrac{4KT}{\\pi(1+2T)}$：\n$$1=\\frac{4K\\times1}{\\pi(1+2)}\\implies K=\\frac{3\\pi}{4}\\approx2.356.$$\n（校核：基波 $A_m=\\dfrac{4M}{\\pi}=\\dfrac{8}{\\pi}$，则 $A_c=\\dfrac{K}{\\omega_c\\sqrt{\\omega_c^2+4}}A_m=\\dfrac{3\\pi/4}{\\sqrt{2}\\cdot\\sqrt{6}}\\cdot\\dfrac{8}{\\pi}=\\sqrt{3}$，与题意完全吻合。）",
+      "notes": "文字答案与解析已改正。原解第 1、2 问结论正确（第 1 问仅给出相轨迹斜率式且 II 区分子多了一个右括号，未显式写出等倾线 $\\dot{e}=\\mp\\dfrac{2K}{\\alpha+2}$）；但**第 3 问存在严重计算错误**：正确求得 $T=1$、$A_x=1$ 后，末行把代入 $A_x=\\dfrac{4KT}{\\pi(1+2T)}$ 应得的 $K=\\dfrac{3\\pi}{4}\\approx2.356$ 误算为 $K=6\\sqrt{3}$（遗漏 $\\pi$ 且系数错误）。原卷第 1 问“等倾性方程”已按规范录作“等倾线方程”。",
+      "errataLevel": "severe"
+    },
+    {
+      "no": 8,
+      "score": null,
+      "cats": [
+        "离散系统 / 脉冲传递函数",
+        "离散系统 / 稳定性（朱利判据）",
+        "离散系统 / 差分方程"
+      ],
+      "stem": "离散系统结构如图所示，其中采样周期 $T=1$ 秒。\n\n1、求系统的闭环脉冲传递函数 $\\Phi(z)=\\dfrac{C(z)}{R(z)}$。\n\n2、求使系统稳定的 $K$ 的取值范围；\n\n3、写出描述系统输入输出关系的差分方程；\n\n4、当 $K=2$ 时，求系统单位阶跃响应第二拍及第三拍的值，其中初值 $c(0)=0$，$c(1)=0.56$ 给定。\n\n[[fig:1]]\n\n（附变换表：$\\dfrac{1}{s}\\leftrightarrow 1(t)\\leftrightarrow\\dfrac{z}{z-1}$，$\\dfrac{1}{s+a}\\leftrightarrow e^{-at}\\leftrightarrow\\dfrac{z}{z-e^{-aT}}$，$\\dfrac{1}{s^2}\\leftrightarrow t\\leftrightarrow\\dfrac{Tz}{(z-1)^2}$）",
+      "figures": [
+        "img/q2011-8-1.png"
+      ],
+      "answerImages": [
+        "img/a2011-8-1.png",
+        "img/a2011-8-2.png"
+      ],
+      "answer": "以下计算保留 $e^{-2}$，数值近似取 $e^{-2}\\approx0.1353$。\n\n1. 闭环脉冲传递函数为\n$$\\begin{aligned}\n\\Phi(z)&=\\frac{K\\bigl[(1+e^{-2})z+1-3e^{-2}\\bigr]}{4z^2+(K-4)(1+e^{-2})z+4e^{-2}+K(1-3e^{-2})}\\\\\n&\\approx\\frac{K(0.2838z+0.1485)}{z^2+(0.2838K-1.1353)z+0.1353+0.1485K}.\n\\end{aligned}$$\n\n2. 闭环稳定的 $K$ 值范围为\n$$\\boxed{0<K<\\frac{4(1-e^{-2})}{1-3e^{-2}}\\approx5.82}.$$\n\n3. 系统差分方程为（记 $c(n)=c(nT)$、$r(n)=r(nT)$，$T=1$）：\n$$\\begin{aligned}\nc(n)&=\\left(1-\\frac{K}{4}\\right)(1+e^{-2})c(n-1)-\\left[e^{-2}+\\frac{K}{4}(1-3e^{-2})\\right]c(n-2)\\\\\n&\\quad+\\frac{K}{4}(1+e^{-2})r(n-1)+\\frac{K}{4}(1-3e^{-2})r(n-2),\n\\end{aligned}$$\n即近似写作\n$$\\begin{aligned}\nc(n)&=(1.1353-0.2838K)c(n-1)-(0.1353+0.1485K)c(n-2)\\\\\n&\\quad+0.2838Kr(n-1)+0.1485Kr(n-2).\n\\end{aligned}$$\n\n4. 当 $K=2$、输入为单位阶跃 $r(n)=1\\ (n\\ge0)$ 且给定 $c(0)=0$、$c(1)=0.56$ 时：\n$$\\boxed{c(2)\\approx1.183,\\qquad c(3)\\approx1.294.}$$",
+      "explanation": "**1．求系统的闭环脉冲传递函数**\n\n由结构图，采样开关位于误差通道，零阶保持器与连续对象串联且之间无采样开关，故开环脉冲传递函数为\n$$G(z)=\\mathcal{Z}\\!\\left[\\frac{1-e^{-Ts}}{s}\\cdot\\frac{K}{s(s+2)}\\right]=(1-z^{-1})\\mathcal{Z}\\!\\left[\\frac{K}{s^2(s+2)}\\right].$$\n对 $\\dfrac{1}{s^2(s+2)}$ 作部分分式展开：\n$$\\frac{1}{s^2(s+2)}=\\frac{1}{2s^2}-\\frac{1}{4s}+\\frac{1}{4(s+2)}.$$\n代入采样周期 $T=1\\,\\mathrm{s}$ 并查附表：\n$$\\begin{aligned}\nG(z)&=K\\frac{z-1}{z}\\left[\\frac{z}{2(z-1)^2}-\\frac{z}{4(z-1)}+\\frac{z}{4(z-e^{-2})}\\right]\\\\\n&=\\frac{K}{4}\\left(\\frac{2}{z-1}-1+\\frac{z-1}{z-e^{-2}}\\right)\\\\\n&=\\frac{K\\bigl[(1+e^{-2})z+1-3e^{-2}\\bigr]}{4(z-1)(z-e^{-2})}.\n\\end{aligned}$$\n由单位负反馈闭环关系 $\\Phi(z)=\\dfrac{G(z)}{1+G(z)}$，得\n$$\\Phi(z)=\\frac{C(z)}{R(z)}=\\frac{K\\bigl[(1+e^{-2})z+1-3e^{-2}\\bigr]}{4z^2+(K-4)(1+e^{-2})z+4e^{-2}+K(1-3e^{-2})}.$$\n取 $e^{-2}\\approx0.135335$，分子、分母同除以 $4$，得近似数值式：\n$$\\Phi(z)\\approx\\frac{K(0.2838z+0.1485)}{z^2+(0.2838K-1.1353)z+0.1353+0.1485K}.$$\n\n**2．用朱利（Jury）判据求系统稳定范围**\n\n取首一闭环特征多项式\n$$D(z)=z^2+\\left(\\frac{K}{4}-1\\right)(1+e^{-2})z+e^{-2}+\\frac{K}{4}(1-3e^{-2}).$$\n二阶离散系统稳定的充要条件为：\n\n1. $D(1)>0$：\n$$D(1)=\\frac{K(1-e^{-2})}{2}>0\\implies K>0;$$\n\n2. $D(-1)>0$：\n$$D(-1)=2(1+e^{-2})-Ke^{-2}>0\\implies K<2(e^2+1)\\approx16.78;$$\n\n3. $|D(0)|<1$：在 $K>0$ 下，因 $1-3e^{-2}\\approx0.5940>0$，有 $D(0)>0$，故只需 $D(0)<1$：\n$$e^{-2}+\\frac{K}{4}(1-3e^{-2})<1\\implies K<\\frac{4(1-e^{-2})}{1-3e^{-2}}\\approx5.823.$$\n取三者交集，系统稳定的 $K$ 值范围为\n$$\\boxed{0<K<\\frac{4(1-e^{-2})}{1-3e^{-2}}\\approx5.82}.$$\n\n**3．写出输入输出差分方程**\n\n将 $\\dfrac{C(z)}{R(z)}=\\Phi(z)$ 分子、分母同除以 $4z^2$：\n$$\\frac{C(z)}{R(z)}=\\frac{\\dfrac{K}{4}(1+e^{-2})z^{-1}+\\dfrac{K}{4}(1-3e^{-2})z^{-2}}{1+\\left(\\dfrac{K}{4}-1\\right)(1+e^{-2})z^{-1}+\\left[e^{-2}+\\dfrac{K}{4}(1-3e^{-2})\\right]z^{-2}}.$$\n交叉相乘并作 $z$ 反变换（为避免与增益 $K$ 混淆，用 $n$ 表示采样序号，$c(n)=c(nT)$、$r(n)=r(nT)$）：\n$$\\begin{aligned}\nc(n)&=\\left(1-\\frac{K}{4}\\right)(1+e^{-2})c(n-1)-\\left[e^{-2}+\\frac{K}{4}(1-3e^{-2})\\right]c(n-2)\\\\\n&\\quad+\\frac{K}{4}(1+e^{-2})r(n-1)+\\frac{K}{4}(1-3e^{-2})r(n-2).\n\\end{aligned}$$\n代入数值系数：\n$$\\begin{aligned}\nc(n)&=(1.1353-0.2838K)c(n-1)-(0.1353+0.1485K)c(n-2)\\\\\n&\\quad+0.2838Kr(n-1)+0.1485Kr(n-2).\n\\end{aligned}$$\n\n**4．计算单位阶跃响应的第二拍与第三拍值**\n\n当 $K=2$ 时，差分方程化为\n$$\\begin{aligned}\nc(n)&=\\frac{1+e^{-2}}{2}c(n-1)-\\frac{1-e^{-2}}{2}c(n-2)\\\\\n&\\quad+\\frac{1+e^{-2}}{2}r(n-1)+\\frac{1-3e^{-2}}{2}r(n-2).\n\\end{aligned}$$\n输入为单位阶跃序列 $r(0)=r(1)=r(2)=1$，两输入项合并为\n$$\\frac{1+e^{-2}}{2}+\\frac{1-3e^{-2}}{2}=1-e^{-2}\\approx0.86466,$$\n其余系数为 $\\dfrac{1+e^{-2}}{2}\\approx0.56767$、$\\dfrac{1-e^{-2}}{2}\\approx0.43233$。\n\n由题给初值 $c(0)=0$、$c(1)=0.56$ 逐拍递推：\n\n- **第二拍**（$n=2$）：\n$$\\begin{aligned}\nc(2)&=0.56767\\times0.56-0.43233\\times0+0.86466\\\\\n&=0.31789+0.86466\\approx1.1826\\approx1.183;\n\\end{aligned}$$\n\n- **第三拍**（$n=3$）：\n$$\\begin{aligned}\nc(3)&=0.56767\\times1.18256-0.43233\\times0.56+0.86466\\\\\n&=0.67130-0.24211+0.86466\\approx1.2939\\approx1.294.\n\\end{aligned}$$",
+      "notes": "文字答案与解析已改正。原解第 1、2 问思路正确（因提前将系数舍入为 $0.28$、$0.15$，第 2 问上界写作 $5.77$，精确值为 $5.82$）；但**第 3、4 问存在严重错误**：第 3 问在整理差分方程时将 $z^{-2}$ 项系数 $0.135+0.15k$ 误抄为 $0.135+0.18k$，导致第 4 问 $k=2$ 时 $c(n-2)$ 系数误算为 $-0.495$（应为 $-0.432$，即便按其舍入系数也应为 $-0.435$）；且第 4 问计算 $c(2)$ 时遗漏了 $0.3r(0)$ 项，得出错误的 $c(2)=0.882$、$c(3)=1.09$（正确值为 $c(2)\\approx1.183$、$c(3)\\approx1.294$）。",
+      "errataLevel": "severe"
+    }
+  ]
+}

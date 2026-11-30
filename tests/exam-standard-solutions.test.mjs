@@ -4,15 +4,15 @@ import test from 'node:test';
 import katex from 'katex';
 
 const allQuestions = new Map();
-for (let year = 2016; year <= 2026; year++) {
+for (let year = 2011; year <= 2026; year++) {
   const src = JSON.parse(readFileSync(new URL(`../data-src/${year}/questions.json`, import.meta.url), 'utf8'));
   for (const q of src.questions) allQuestions.set(year * 100 + q.no, q);
 }
 const q = id => allQuestions.get(id);
 const close = (a, b, tol = 1e-9) => assert.ok(Math.abs(a - b) < tol, `${a} != ${b}`);
 
-test('all 88 questions have complete written answer/explanation, valid KaTeX, and no raw bold-math or scan references', () => {
-  assert.equal(allQuestions.size, 88);
+test('all 128 questions have complete written answer/explanation, valid KaTeX, and no raw bold-math or scan references', () => {
+  assert.equal(allQuestions.size, 128);
   for (const [id, row] of allQuestions) {
     assert.ok(row.answer && row.answer.trim().length > 40, `${id} answer missing or too short`);
     assert.ok(row.explanation && row.explanation.trim().length > 150, `${id} explanation missing or too short`);
@@ -158,4 +158,40 @@ test('mathematical verification of newly written exam-standard solutions', () =>
   // 202606 characteristic equation typo fixed
   assert.doesNotMatch(q(202606).explanation, /s\(s\+1\)\(s\+2\)\(s\+3\)\+15N\(A\)=0/);
   assert.ok(q(202606).explanation.includes('(s+1)(s+2)(s+3)+15N(A)=0'));
+
+  // 2011–2015 deterministic math regression checks (including severe errata corrections)
+  // 201105 Nyquist stability intervals K in (0,10) U (25,100)
+  assert.ok(q(201105).answer.includes('(0,10)\\cup(25,100)'));
+  // 201107 harmonic balance at T=1, wc=sqrt(2), Ac=sqrt(3) -> K = 3*pi/4
+  close(3 * Math.PI / 4, 2.35619449, 1e-6);
+  assert.ok(q(201107).answer.includes('3\\pi'));
+  assert.equal(q(201107).errataLevel, 'severe');
+  // 201108 Jury upper bound and step response c(2), c(3) at K=2
+  const e2 = Math.exp(-2);
+  close(4 * (1 - e2) / (1 - 3 * e2), 5.823, 0.01);
+  const c2_11 = ((1 + e2) / 2) * 0.56 + (1 - e2);
+  const c3_11 = ((1 + e2) / 2) * c2_11 - ((1 - e2) / 2) * 0.56 + (1 - e2);
+  close(c2_11, 1.183, 0.002);
+  close(c3_11, 1.294, 0.002);
+  assert.equal(q(201108).errataLevel, 'severe');
+  // 201204 overshoot from angle-rate expression (~5.24%, not 88%)
+  const tp12 = 1.471;
+  const ct12 = 1 - 0.158 * Math.exp(-0.432 * tp12) + 0.989 * Math.exp(-1.284 * tp12) * Math.cos((127.426 * tp12 - 212) * Math.PI / 180);
+  close((ct12 - 1) * 100, 5.24, 0.05);
+  assert.equal(q(201204).errataLevel, 'severe');
+  // 201406 PD pole placement Kp=1, Kd=1.5
+  assert.ok(q(201406).answer.includes('K_p=1'));
+  assert.equal(q(201406).errataLevel, 'severe');
+  // 201407 describing function stable limit cycle A1 ~ 3.467 (not 16.95)
+  const q14 = (40 / (3 * Math.PI)) ** 2;
+  const a1_14 = Math.sqrt((q14 + Math.sqrt(q14 * q14 - 16 * q14)) / 2);
+  close(a1_14, 3.467, 0.002);
+  assert.ok(q(201407).answer.includes('3.47'));
+  assert.equal(q(201407).errataLevel, 'severe');
+  // 201408 Jury stability 0 < K < 2*(sqrt(5)-1) ~ 2.472
+  close(2 * (Math.sqrt(5) - 1), 2.47213595, 1e-6);
+  assert.equal(q(201408).errataLevel, 'severe');
+  // 201501 Mason disturbance numerator includes G1*G2*G3*G4*H1
+  assert.ok(q(201501).answer.includes('G_1G_2G_3G_4H_1'));
+  assert.equal(q(201501).errataLevel, 'severe');
 });
