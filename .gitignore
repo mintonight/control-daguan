@@ -3,5 +3,6 @@ shots/
 *.zip
 *.pdf
 pdf-export/
+.archify/
 __pycache__/
 incoming/20*/
