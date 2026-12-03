@@ -17,10 +17,15 @@ const fmtDue = d => { const n = dayDiff(d), dt = dayStart(d); const md = `${dt.g
 
 const st = { tab: 'bank', listId: 'complete', node: null, qid: null, q: '', page: 0, show: {}, rv: 'due', noteMode: {} };
 const DUE_NODE = '今日待复习';
+const MARKED_NODE = '不熟练·不会';
 const SEARCH_MS = 150; // 搜索框输入防抖
 
 // ---------- 题目集合 ----------
 const curList = () => lib.lists.find(l => l.id === st.listId) || lib.lists[0];
+function topicPaths(id) {
+  const bt = lib.lists.find(l => l.id === 'by-topic');
+  return (bt && bt.categoryByQuestion[id]) || (byId.get(id)?.categories || []).filter(p => !p.startsWith('历年真题') && !p.startsWith('重点题目'));
+}
 function scopeIds() {
   const L = curList(); let ids = L.questionIds;
   if (st.tab === 'fav') ids = ids.filter(id => store.rec.favorites.includes(id));
@@ -29,10 +34,9 @@ function scopeIds() {
   return ids;
 }
 function buildTree(ids) {
-  // 今日待复习：不分章节，按到期时间排成一个小节
-  if (st.tab === 'retest' && st.rv === 'due') return { list: ids.length ? [{ name: DUE_NODE, path: DUE_NODE, ids, list: [] }] : [] };
+  const retest = st.tab === 'retest';
   const L = curList(), root = { kids: new Map(), ids: [] };
-  for (const id of ids) for (const path of L.categoryByQuestion[id] || []) {
+  for (const id of ids) for (const path of (retest ? topicPaths(id) : L.categoryByQuestion[id]) || []) {
     let n = root; const parts = path.split(' / ');
     parts.forEach((p, i) => {
       if (!n.kids.has(p)) n.kids.set(p, { name: p, path: parts.slice(0, i + 1).join(' / '), kids: new Map(), ids: [] });
@@ -46,6 +50,12 @@ function buildTree(ids) {
     if (/^\d{4}$/.test(a.name) && /^\d{4}$/.test(b.name)) return b.name - a.name;
     return 0; }); n.list.forEach(sortKids); };
   sortKids(root);
+  // 复测：顶部保留全部（今日待复习按到期时间排序），下方按题型分类展开
+  if (retest) {
+    if (!ids.length) return { list: [] };
+    const name = st.rv === 'due' ? DUE_NODE : MARKED_NODE;
+    return { list: [{ name, path: name, ids, list: [], all: true }, ...root.list] };
+  }
   // 重点题目按考点页点名顺序排列（与 featured 题单一致）
   const feat = lib.lists.find(l => l.id === 'featured');
   if (feat) {
@@ -119,7 +129,7 @@ export function renderTree() {
       <button type="button" class="nm" data-act="select"><span class="t" title="${n.name}">${n.name}</span><span class="c">${noteMark}${selMark}${cnt}</span></button></div>
       ${hasKids && open ? html`<div class="kids">${n.list.map(k => nodeHTML(k, depth + 1))}</div>` : ''}`;
   };
-  setHTML(el, tree.list.length ? html`${tree.list.map(n => nodeHTML(n, 0))}` : html`<div class="empty" style="padding:30px 0">${st.q ? '没有匹配的题目' : st.tab === 'fav' ? '暂无收藏题目' : st.tab === 'retest' ? (st.rv === 'due' ? '今日没有待复习的题目' : '暂无复测题目') : '暂无章节'}</div>`);
+  setHTML(el, tree.list.length ? html`${tree.list.map((n, i) => html`${i === 1 && tree.list[0].all ? html`<div class="tree-sep">按题型分类</div>` : ''}${nodeHTML(n, 0)}`)}` : html`<div class="empty" style="padding:30px 0">${st.q ? '没有匹配的题目' : st.tab === 'fav' ? '暂无收藏题目' : st.tab === 'retest' ? (st.rv === 'due' ? '今日没有待复习的题目' : '暂无复测题目') : '暂无章节'}</div>`);
 }
 
 
@@ -247,10 +257,12 @@ function renderPager(sec) {
   prev.disabled = !sec.length || (atStart && si <= 0);
   next.disabled = !sec.length || (atEnd && (si < 0 || si >= tops.length - 1));
 }
-// 小节 = 与当前所选分类同一层级的分类（按目录顺序）
+// 小节 = 与当前所选分类同一层级的分类（按目录顺序）；复测顶部的全部节点独立成节
 function sectionsAtDepth() {
+  const cur = flatNodes(tree).find(n => n.path === st.node);
+  if (cur?.all) return cur.ids.length ? [cur.path] : [];
   const depth = (st.node || '').split(' / ').length;
-  return flatNodes(tree).filter(n => n.ids.length && n.path.split(' / ').length === depth).map(n => n.path);
+  return flatNodes(tree).filter(n => !n.all && n.ids.length && n.path.split(' / ').length === depth).map(n => n.path);
 }
 function step(dir) {
   const sec = sectionIds(tree);
@@ -284,7 +296,7 @@ export function readURL() {
   st.q = p.get('q') || ''; $('#search').value = st.q;
   st.rv = p.get('rv') === 'marked' ? 'marked' : 'due';
   st.node = p.get('section') || null;
-  if (st.qid != null && !st.node) {
+  if (st.qid != null && !st.node && st.tab !== 'retest') {
     const paths = curList().categoryByQuestion[st.qid]; if (paths) st.node = paths[0].split(' / ')[0];
   }
 }

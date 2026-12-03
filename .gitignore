@@ -1,5 +1,7 @@
 node_modules/
 shots/
 *.zip
+*.pdf
+pdf-export/
 __pycache__/
 incoming/20*/

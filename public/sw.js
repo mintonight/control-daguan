@@ -3,7 +3,7 @@
 
 // PRECACHE 由 tools/build_precache.py 在构建时写入，请勿手改
 const PRECACHE = {
-  "version": "0f99540000e7",
+  "version": "0530197e817f",
   "files": [
     "./",
     "./index.html",
@@ -115,7 +115,7 @@ const PRECACHE = {
   "integrity": {
     "./": "sha256-AnB7lKYMUDgC6WGzy10vLYq4biV6Jouo6Gk2tAf30e0=",
     "./index.html": "sha256-AnB7lKYMUDgC6WGzy10vLYq4biV6Jouo6Gk2tAf30e0=",
-    "./app.css": "sha256-9IH/yjA71/XlYIvXpjxlpfRLV+HNqhVueAu3ocM5Jks=",
+    "./app.css": "sha256-TQyNRCxTVZ7kz+pm76Z3Dymy5aGH4vJmPvzPNipXdRc=",
     "./manifest.webmanifest": "sha256-ZrcDxEM2u72u5QMKdyBVo4SHynb9/lcn4RctC2GcBco=",
     "./data/library.json": "sha256-w5FK/ec5ROJRHedVBe7yGOq/6zBPGyqZJ50a030i8lg=",
     "./icons/apple-touch-icon.png": "sha256-4RVXCKLZWslYZ3BlffqZQEVSL6FXFfp4snZcrJCkYMI=",
@@ -146,7 +146,7 @@ const PRECACHE = {
     "./src/ui/notes-editor.js": "sha256-qub7EVgNYhyOEFxTVqi9D5Grwdjl+xNu0B/ZxMzCk7A=",
     "./src/ui/pwa.js": "sha256-1DCPMSar0DcwXROH8RBsnSn9ch3iugfzOE9/hdSegnY=",
     "./src/ui/settings.js": "sha256-7oZ6t/9dVkbbtGPwuJtHJbz6/3YsC2DUfPnGKr0GDWU=",
-    "./src/ui/view.js": "sha256-wzHb/phP/zsOj2SaNFP6ejS982HHnLSOJ3ANwZpI4u0=",
+    "./src/ui/view.js": "sha256-bZT3w86vT8Z/f5crmHEB7CKytc/WBYz+Ea+JzkBWbpw=",
     "./vendor/dompurify/LICENSE": "sha256-z8d0m5b2O9McPEK1xHG/dWgUBT6EfBDz6wA0F7xSPTA=",
     "./vendor/dompurify/purify.min.js": "sha256-zTeJj5eCrfVIIMQTGRtWkYA/DxN8eZ1u3P04UjtMLDE=",
     "./vendor/idb-keyval/LICENCE": "sha256-IMJ9YzlhnusxE8uGXU6Yo/VZ5Slk/HXK6py1+nJnRWU=",
