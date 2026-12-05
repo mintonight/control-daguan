@@ -3,7 +3,7 @@
 
 // PRECACHE 由 tools/build_precache.py 在构建时写入，请勿手改
 const PRECACHE = {
-  "version": "0530197e817f",
+  "version": "81e0d029707a",
   "files": [
     "./",
     "./index.html",
@@ -117,7 +117,7 @@ const PRECACHE = {
     "./index.html": "sha256-AnB7lKYMUDgC6WGzy10vLYq4biV6Jouo6Gk2tAf30e0=",
     "./app.css": "sha256-TQyNRCxTVZ7kz+pm76Z3Dymy5aGH4vJmPvzPNipXdRc=",
     "./manifest.webmanifest": "sha256-ZrcDxEM2u72u5QMKdyBVo4SHynb9/lcn4RctC2GcBco=",
-    "./data/library.json": "sha256-w5FK/ec5ROJRHedVBe7yGOq/6zBPGyqZJ50a030i8lg=",
+    "./data/library.json": "sha256-EtP64MFDi1XRJZlEQdF5qR0tW8d6FjZ6mQhLi3Td6/o=",
     "./icons/apple-touch-icon.png": "sha256-4RVXCKLZWslYZ3BlffqZQEVSL6FXFfp4snZcrJCkYMI=",
     "./icons/favicon-32.png": "sha256-ihfMIceAr1krwXcf8x3ftBlHGJF5tjMD44z6FFz7dx4=",
     "./icons/icon-192.png": "sha256-Nhm9XvqVwGpI7IrWpAHAz/c4FPxVf3tNiKW5ikPQXrk=",
