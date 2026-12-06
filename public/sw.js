@@ -3,7 +3,7 @@
 
 // PRECACHE 由 tools/build_precache.py 在构建时写入，请勿手改
 const PRECACHE = {
-  "version": "81e0d029707a",
+  "version": "db0873c3baed",
   "files": [
     "./",
     "./index.html",
@@ -113,8 +113,8 @@ const PRECACHE = {
     "./vendor/ts-fsrs/ts-fsrs.umd.js"
   ],
   "integrity": {
-    "./": "sha256-AnB7lKYMUDgC6WGzy10vLYq4biV6Jouo6Gk2tAf30e0=",
-    "./index.html": "sha256-AnB7lKYMUDgC6WGzy10vLYq4biV6Jouo6Gk2tAf30e0=",
+    "./": "sha256-xjYrEF2h+ZTIgOzxpPN2NBk8kVHMcHjuxRH6t2MJ94w=",
+    "./index.html": "sha256-xjYrEF2h+ZTIgOzxpPN2NBk8kVHMcHjuxRH6t2MJ94w=",
     "./app.css": "sha256-TQyNRCxTVZ7kz+pm76Z3Dymy5aGH4vJmPvzPNipXdRc=",
     "./manifest.webmanifest": "sha256-ZrcDxEM2u72u5QMKdyBVo4SHynb9/lcn4RctC2GcBco=",
     "./data/library.json": "sha256-EtP64MFDi1XRJZlEQdF5qR0tW8d6FjZ6mQhLi3Td6/o=",
@@ -134,8 +134,8 @@ const PRECACHE = {
     "./src/core/types.js": "sha256-soZ2AcysefOo+nY4Zio/9+Q+DDZFjXBwH1ByCMBhwcs=",
     "./src/main.js": "sha256-SG8IU+unaIJlbd5sUuu1WQK8eMtkHRDUBICOMb9H3mg=",
     "./src/srs/fsrs.js": "sha256-mDKQEBqYyhVq8D/dmhCgqDAbmnubOq2RbfPexlGAioI=",
-    "./src/store/kv.js": "sha256-VoI4k/uIBfijOfXhWAVPpnQQYyB7uoj/pzXu+1Z/jtQ=",
-    "./src/store/library.js": "sha256-3M3bcOEePF2LpvpQEstv+CpPEw0T7/zz7hdWa1V+HzU=",
+    "./src/store/kv.js": "sha256-Z8uDvLFTh9cD4zPRioRu+lxUzIcn/QJSXh7SbKdvVQ0=",
+    "./src/store/library.js": "sha256-lGeRyNvpcsYuUAfGFgTVdyMI+RSzxNUAexDEq5YlJkI=",
     "./src/store/records.js": "sha256-v1lAOlN3PXGTfy1K5onJs7jiobEmC0/sqUghzP8pri8=",
     "./src/sync/gist.js": "sha256-QVi8OZ5j9zzf2ZQ9wCs9tURD+0K9FC7yFM28M1FdP6w=",
     "./src/ui/dom.js": "sha256-3QRu+++AkqGTW2jXCupSN1M5w37IecQ38JbRTxZUBSI=",
@@ -144,7 +144,7 @@ const PRECACHE = {
     "./src/ui/markdown.js": "sha256-M50uwueavR2DHo6stv2T7WFFXWvIzlnqWJ7wY4Emrfs=",
     "./src/ui/note-markdown.js": "sha256-B/eXuz31VOgZ9WiwVajr1T3UJ1g4B2yxIhm3Dz8iVuw=",
     "./src/ui/notes-editor.js": "sha256-qub7EVgNYhyOEFxTVqi9D5Grwdjl+xNu0B/ZxMzCk7A=",
-    "./src/ui/pwa.js": "sha256-1DCPMSar0DcwXROH8RBsnSn9ch3iugfzOE9/hdSegnY=",
+    "./src/ui/pwa.js": "sha256-JkGiMXLiYJQ8iU5DAbj0zEjmCYl5MBJYnZcmf3yR/+I=",
     "./src/ui/settings.js": "sha256-7oZ6t/9dVkbbtGPwuJtHJbz6/3YsC2DUfPnGKr0GDWU=",
     "./src/ui/view.js": "sha256-bZT3w86vT8Z/f5crmHEB7CKytc/WBYz+Ea+JzkBWbpw=",
     "./vendor/dompurify/LICENSE": "sha256-z8d0m5b2O9McPEK1xHG/dWgUBT6EfBDz6wA0F7xSPTA=",

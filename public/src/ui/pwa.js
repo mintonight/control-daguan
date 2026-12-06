@@ -1,14 +1,56 @@
-/* 安装（PWA）、Service Worker 注册与更新提示、离线下载。 */
+/* 安装（PWA）、Service Worker 注册与更新提示、离线下载与自动增量自愈。 */
 import { $ } from './dom.js';
 import { after } from '../core/timers.js';
+import { kv } from '../store/kv.js';
 
 const IMG_RE = /img\/[A-Za-z0-9._/-]+/g;
+const Q_DETAIL_RE = /^data\/questions\/(\d+)\.json$/;
+const PACK_KEY = 'offline-pack';
+const DETAILS_KEY = 'offline-details';
+
+async function getOfflinePack() {
+  try {
+    const raw = await kv.get(PACK_KEY);
+    if (!raw || typeof raw !== 'object' || !raw.enabled) return null;
+    return {
+      enabled: true,
+      urls: Array.isArray(raw.urls) ? raw.urls.filter(u => typeof u === 'string') : [],
+      updatedAt: Number(raw.updatedAt) || 0,
+    };
+  } catch { return null; }
+}
+async function saveOfflinePack(pack) {
+  await kv.set(PACK_KEY, {
+    enabled: !!pack.enabled,
+    urls: Array.isArray(pack.urls) ? [...new Set(pack.urls)] : [],
+    updatedAt: Number(pack.updatedAt) || Date.now(),
+  });
+}
+async function getOfflineDetailCount() {
+  try {
+    const raw = await kv.get(DETAILS_KEY);
+    return raw && typeof raw === 'object' && !Array.isArray(raw) ? Object.keys(raw).length : 0;
+  } catch { return 0; }
+}
+async function mergeOfflineDetails(entries) {
+  if (!entries || !Object.keys(entries).length) return;
+  let cur = {};
+  try {
+    const raw = await kv.get(DETAILS_KEY);
+    if (raw && typeof raw === 'object' && !Array.isArray(raw)) cur = raw;
+  } catch {}
+  await kv.set(DETAILS_KEY, { ...cur, ...entries });
+}
+async function clearOfflineStore() {
+  await Promise.all([kv.del(PACK_KEY), kv.del(DETAILS_KEY)]);
+}
 
 let deferred = null;
 let hooks = { getLib: null, flush: async () => {} };
 let waitingToReload = false;
 let sizeLabel = '';
 let registrationTask, maintenance, connecting, verifiedWorker;
+let downloading = false, healing = null, healGen = 0;
 let hooksReady;
 const readyToHandoff = new Promise(resolve => { hooksReady = resolve; });
 let shellReady = false;
@@ -144,6 +186,9 @@ async function workerCall(type, payload = {}, worker, progress) {
   }
 }
 
+function requestPersist() {
+  navigator.storage?.persist?.().then(() => showHealth(shellReady)).catch(() => {});
+}
 async function storageLabel() {
   try { return await deadline(Promise.resolve(navigator.storage?.persisted?.()), 2000, '存储保护状态未知') ? '已获持久存储保护' : '浏览器仍可能回收缓存'; }
   catch { return '存储保护状态未知'; }
@@ -153,14 +198,50 @@ async function showHealth(ready, error = '') {
   const el = $('#offlineHealth');
   if (el) el.textContent = `${ready ? '离线入口：已核验' : '离线入口：未就绪'} · ${error || await storageLabel()}`;
 }
+function expectedOfflineUrls(lib, pack) {
+  const urls = new Set();
+  if (lib && lib.questions) {
+    collectFrom(lib, urls);
+    lib.questions.forEach(q => urls.add(`data/questions/${q.id}.json`));
+  }
+  if (pack && Array.isArray(pack.urls)) {
+    pack.urls.forEach(u => {
+      if (typeof u === 'string' && (u.startsWith('data/questions/') || u.startsWith('img/'))) urls.add(u);
+    });
+  }
+  return [...urls];
+}
 async function refreshSize(status) {
   try {
     status = status || await workerCall('OFFLINE_STATUS');
-    sizeLabel = status.files ? (status.bytes ? fmtBytes(status.bytes) : `${status.files} 个文件`) : '未下载';
+    const [pack, detailCount] = await Promise.all([getOfflinePack(), getOfflineDetailCount()]);
+    const lib = hooks.getLib && hooks.getLib();
+    let text;
+    if (pack?.enabled) {
+      const expected = expectedOfflineUrls(lib, pack);
+      let missingCount = 0;
+      if (expected.length) {
+        try { missingCount = (await workerCall('VERIFY_RUNTIME', { urls: expected })).missing.length; }
+        catch { missingCount = Math.max(0, expected.length - status.files); }
+      }
+      if (missingCount === 0) {
+        sizeLabel = '已就绪';
+        text = `离线缓存：已完整缓存（${status.files} 个文件${detailCount ? `，${detailCount} 题解析已备份至 IndexedDB` : ''}）`;
+      } else if (healing) {
+        sizeLabel = '补齐中';
+        text = `离线缓存：正在自动补齐缺失的 ${missingCount} 个文件…`;
+      } else {
+        sizeLabel = `缺 ${missingCount} 项`;
+        text = `离线缓存：缓存缺失（缺 ${missingCount} 项，联网打开将自动补齐${detailCount ? `；${detailCount} 题文字解析可离线查看` : ''}）`;
+      }
+    } else {
+      sizeLabel = status.files ? (status.bytes ? fmtBytes(status.bytes) : `${status.files} 个文件`) : '未下载';
+      text = status.files ? `离线缓存：${sizeLabel}` : '离线缓存：未下载';
+    }
     const el = $('#offlineSize');
-    if (el) el.textContent = status.files ? `离线缓存：${sizeLabel}` : '离线缓存：未下载';
+    if (el) el.textContent = text;
     const clear = $('#offlineClearBtn');
-    if (clear) clear.disabled = !status.files;
+    if (clear) clear.disabled = !status.files && !pack?.enabled && !detailCount;
     await showHealth(status.shellReady);
   } catch (error) {
     sizeLabel = '状态未知';
@@ -169,8 +250,54 @@ async function refreshSize(status) {
   }
   updateSum();
 }
+function healOffline(worker) {
+  if (downloading || healing || navigator.onLine === false) return healing || Promise.resolve();
+  const gen = healGen;
+  healing = (async () => {
+    const pack = await getOfflinePack();
+    const lib = hooks.getLib && hooks.getLib();
+    if (!pack?.enabled || !lib?.questions || gen !== healGen) return;
+    if (isStandalone()) {
+      try { if (!(await navigator.storage?.persisted?.())) requestPersist(); } catch {}
+    }
+    const target = worker || await controlledWorker();
+    const expected = expectedOfflineUrls(lib, pack);
+    if (!expected.length || gen !== healGen) return;
+    const { missing } = await workerCall('VERIFY_RUNTIME', { urls: expected }, target);
+    if (!missing.length || gen !== healGen) return;
+    const seen = new Set(expected), extra = [], detailMap = {};
+    const fetchOne = async url => {
+      if (gen !== healGen || navigator.onLine === false) return;
+      try {
+        const result = await workerCall('CACHE_RUNTIME', { url }, target);
+        if (result.json) {
+          const qm = Q_DETAIL_RE.exec(url);
+          if (qm) detailMap[qm[1]] = result.json;
+          const more = new Set(); collectFrom(result.json, more);
+          more.forEach(path => { if (!seen.has(path)) { seen.add(path); extra.push(path); } });
+        }
+      } catch {}
+    };
+    await mapPool(missing, 4, fetchOne);
+    if (gen !== healGen) return;
+    if (extra.length) {
+      const extraMissing = (await workerCall('VERIFY_RUNTIME', { urls: extra }, target)).missing;
+      await mapPool(extraMissing, 4, fetchOne);
+    }
+    if (gen !== healGen) return;
+    await mergeOfflineDetails(detailMap);
+    await saveOfflinePack({ enabled: true, urls: [...seen], updatedAt: Date.now() });
+  })().catch(() => {}).finally(() => {
+    healing = null;
+    if (!downloading && gen === healGen) refreshSize();
+  });
+  return healing;
+}
 function maintainOffline() {
-  if (!maintenance) maintenance = workerCall('ENSURE_OFFLINE').then(refreshSize).catch(async error => {
+  if (!maintenance) maintenance = workerCall('ENSURE_OFFLINE').then(async status => {
+    await refreshSize(status);
+    await healOffline();
+  }).catch(async error => {
     await showHealth(false, error.message);
     // Old assets may no longer be on the server; a new complete worker can replace them.
     registrationTask?.then(reg => reg.update()).catch(() => {});
@@ -221,8 +348,10 @@ async function mapPool(items, limit, fn) {
 async function downloadAll() {
   const lib = hooks.getLib && hooks.getLib();
   if (!lib || !lib.questions) { setProg('题库尚未加载完成，请稍后再试。'); return; }
+  healGen++;
+  downloading = true;
   // Ask only after the user's explicit offline-download gesture, never at startup.
-  navigator.storage?.persist?.().then(() => showHealth(shellReady)).catch(() => {});
+  requestPersist();
   const btn = $('#offlineDlBtn'), bar = $('#offlineBar'), wrap = $('#offlineProg'), text = $('#offlineProgText');
   if (btn) btn.disabled = true;
   if (wrap) wrap.hidden = false;
@@ -234,7 +363,7 @@ async function downloadAll() {
     const urls = new Set();
     collectFrom(lib, urls);
     lib.questions.forEach(q => urls.add(`data/questions/${q.id}.json`));
-    const list = [...urls], seen = new Set(list), extra = [], failed = [];
+    const list = [...urls], seen = new Set(list), extra = [], failed = [], detailMap = {};
     let done = 0, total = list.length;
     const tick = () => {
       if (bar) bar.style.width = Math.min(100, Math.round(done / total * 100)) + '%';
@@ -244,6 +373,8 @@ async function downloadAll() {
       try {
         const result = await workerCall('CACHE_RUNTIME', { url }, worker);
         if (result.json) {
+          const qm = Q_DETAIL_RE.exec(url);
+          if (qm) detailMap[qm[1]] = result.json;
           const more = new Set(); collectFrom(result.json, more);
           more.forEach(path => { if (!seen.has(path)) { seen.add(path); extra.push(path); } });
         }
@@ -254,7 +385,11 @@ async function downloadAll() {
     await mapPool(list, 6, download);
     total += extra.length; tick();
     await mapPool(extra, 6, download);
+    await mergeOfflineDetails(detailMap).catch(() => {});
     const verified = await workerCall('VERIFY_RUNTIME', { urls: [...seen] }, worker);
+    if (!verified.missing.length && !failed.length && status.shellReady) {
+      await saveOfflinePack({ enabled: true, urls: [...seen], updatedAt: Date.now() }).catch(() => {});
+    }
     await refreshSize();
     if (verified.missing.length) throw new Error(`${failed.length ? failed[0] + '；' : ''}最终核验发现 ${verified.missing.length} 个文件缺失，请联网重试`);
     if (!shellReady) throw new Error('入口核验失败，尚不能保证离线使用');
@@ -264,7 +399,7 @@ async function downloadAll() {
     if (verifiedWorker && verifiedWorker === navigator.serviceWorker.controller) await refreshSize();
     setProg(`离线下载失败：${error.message}。已有缓存和学习记录未清除。`);
     await showHealth(shellReady, error.message);
-  } finally { if (btn) btn.disabled = false; }
+  } finally { downloading = false; if (btn) btn.disabled = false; }
 }
 
 function setProg(msg) {
@@ -274,6 +409,8 @@ function setProg(msg) {
 }
 
 async function clearRuntime() {
+  healGen++;
+  await clearOfflineStore();
   await refreshSize(await workerCall('CLEAR_RUNTIME'));
   const bar = $('#offlineBar'), text = $('#offlineProgText'), wrap = $('#offlineProg');
   if (bar) bar.style.width = '0%';
@@ -342,6 +479,7 @@ window.addEventListener('beforeinstallprompt', e => {
 window.addEventListener('appinstalled', () => {
   deferred = null;
   updateInstallUI();
+  requestPersist();
 });
 try {
   matchMedia('(display-mode: standalone)').addEventListener('change', updateInstallUI);
