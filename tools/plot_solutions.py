@@ -209,6 +209,17 @@ def _type1_describing_svg(rel_path, title, K, asym_lbl, cross_val, cross_lbl, na
         lines.append(f'    <polygon points="{arrow_poly(fx(cross_val * 2.1), OY, math.pi, 9.0)}" fill="#111"/>')
         lines.append(f'    <text x="112" y="{OY - 16:.1f}" font-size="13" font-weight="bold" text-anchor="middle" {HALO}>−1/N(A)</text>')
         lines.append(f'    <text x="112" y="{OY - 33:.1f}" font-size="11" fill="#444" text-anchor="middle" {HALO}>(A 增大方向)</text>')
+    elif na_kind == 'ray_right':
+        lines.append(f'    <line x1="54" y1="{OY:.2f}" x2="{OX:.2f}" y2="{OY:.2f}" stroke="#111" stroke-width="4.0" stroke-linecap="round"/>')
+        lines.append(f'    <polygon points="{arrow_poly(fx(cross_val * 2.4), OY, 0.0, 9.0)}" fill="#111"/>')
+        lines.append(f'    <polygon points="{arrow_poly(fx(cross_val * 0.42), OY, 0.0, 8.5)}" fill="#111"/>')
+        lbl_top = na_params if na_params else '−1/N(A)'
+        lines.append(f'    <text x="116" y="{OY - 16:.1f}" font-size="13" font-weight="bold" text-anchor="middle" {HALO}>{esc(lbl_top)}</text>')
+        lines.append(f'    <text x="116" y="{OY - 33:.1f}" font-size="11" fill="#444" text-anchor="middle" {HALO}>(A 增大向右 →)</text>')
+        lines.append(f'    <text x="{(x_asym + x_cross) / 2 - 4:.1f}" y="{OY + 22:.1f}" font-size="11.5" fill="#333" text-anchor="middle" {HALO}>稳定区 (0 &lt; A &lt; 1)</text>')
+        xm_un = (x_cross + OX) / 2.0 - 4.0
+        lines.append(f'    <line x1="{xm_un:.1f}" y1="{OY - 6:.1f}" x2="{xm_un:.1f}" y2="{OY - 46:.1f}" stroke="#777" stroke-width="0.9" stroke-dasharray="2 2"/>')
+        lines.append(f'    <text x="{xm_un:.1f}" y="{OY - 52:.1f}" font-size="11.5" fill="#333" text-anchor="middle" {HALO}>不稳定区 (A &gt; 1)</text>')
     elif na_kind == 'segment':
         u_l, u_r, lbl_l, lbl_r = na_params
         xl, xr = fx(u_l), fx(u_r)
@@ -240,13 +251,32 @@ def _type1_describing_svg(rel_path, title, K, asym_lbl, cross_val, cross_lbl, na
 
     # Crossing point marker + non-overlapping label placed to bottom-right of crossing
     lines.append(f'    <circle cx="{x_cross:.2f}" cy="{OY:.2f}" r="4.0" fill="#111"/>')
-    if na_kind != 'folded' and not (na_kind == 'segment' and na_params[0] > cross_val):
+    if na_kind not in ('folded', 'ray_right') and not (na_kind == 'segment' and na_params[0] > cross_val):
         lines.append(f'    <circle cx="{x_cross:.2f}" cy="{OY:.2f}" r="7.5" fill="none" stroke="#111" stroke-width="1.3"/>')
     lines.append(f'    <line x1="{x_cross:.2f}" y1="{OY:.2f}" x2="{x_cross:.2f}" y2="{OY + 46:.2f}" stroke="#111" stroke-width="1.0" stroke-dasharray="3 3"/>')
-    lines.append(f'    <text x="{x_cross + 6:.1f}" y="{OY + 58:.1f}" font-size="12.5" font-weight="bold" text-anchor="start" {HALO}>{esc(cross_lbl)}</text>')
+    if '\n' in cross_lbl:
+        c1, c2 = cross_lbl.split('\n', 1)
+        lines.append(f'    <text x="{x_cross + 6:.1f}" y="{OY + 55:.1f}" font-size="12" font-weight="bold" text-anchor="start" {HALO}>{esc(c1)}</text>')
+        lines.append(f'    <text x="{x_cross + 6:.1f}" y="{OY + 72:.1f}" font-size="11.5" fill="#333" text-anchor="start" {HALO}>{esc(c2)}</text>')
+    else:
+        lines.append(f'    <text x="{x_cross + 6:.1f}" y="{OY + 58:.1f}" font-size="12.5" font-weight="bold" text-anchor="start" {HALO}>{esc(cross_lbl)}</text>')
 
     lines.append(f'    <text x="{W / 2:.1f}" y="{H - 14}" font-size="14" font-weight="bold" text-anchor="middle">{esc(caption)}</text>')
     save_svg(rel_path, svg_wrap(W, H, lines, title))
+
+
+def fig_201506():
+    _type1_describing_svg(
+        'data-src/2015/img/solution-201506-nyquist.svg',
+        '201506 G(jw) 与 -1/N(A)',
+        K=8.0,
+        asym_lbl='Re = −6',
+        cross_val=-4.0 / 3.0,
+        cross_lbl='−4/3 (ω=√2, A=1)\n不稳定交点',
+        na_kind='ray_right',
+        na_params='−1/N(A) = −4/(3A²)',
+        caption='G(jω) 与 −1/N(A) 轨迹（无稳定自振，0 < A < 1 稳定）'
+    )
 
 
 def fig_201606():
@@ -843,6 +873,7 @@ def fig_202602_sfg():
 
 
 def main():
+    fig_201506()
     fig_201604()
     fig_201606()
     fig_201806()

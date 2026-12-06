@@ -144,7 +144,7 @@ def real_axis_segments(poles, zeros):
             test = uniq[-1] + 1 if uniq else 0
         else:
             test = (a + b) / 2
-        if sum(1 for x in uniq if x > test) % 2 == 1:
+        if sum(1 for x in pts if x > test) % 2 == 1:
             segs.append((a, b))
     return segs
 
@@ -297,10 +297,21 @@ class Figure:
                             if j1 > j0:
                                 self.arrow(px[j0], py[j0], px[j1], py[j1])
         d = 6.2
+        pole_groups = []
         for p in self.poles:
-            x, y = self.fx(p.real), self.fy(p.imag)
-            self.items.append(f'<line x1="{x - d:.2f}" y1="{y - d:.2f}" x2="{x + d:.2f}" y2="{y + d:.2f}" stroke="#111" stroke-width="2.5"/>')
-            self.items.append(f'<line x1="{x - d:.2f}" y1="{y + d:.2f}" x2="{x + d:.2f}" y2="{y - d:.2f}" stroke="#111" stroke-width="2.5"/>')
+            for g in pole_groups:
+                if abs(p - g[0]) < 1e-9:
+                    g.append(p)
+                    break
+            else:
+                pole_groups.append([p])
+        for g in pole_groups:
+            mult = len(g)
+            for idx, p in enumerate(g):
+                x = self.fx(p.real) + (idx - (mult - 1) / 2.0) * 8.0
+                y = self.fy(p.imag)
+                self.items.append(f'<line x1="{x - d:.2f}" y1="{y - d:.2f}" x2="{x + d:.2f}" y2="{y + d:.2f}" stroke="#111" stroke-width="2.5"/>')
+                self.items.append(f'<line x1="{x - d:.2f}" y1="{y + d:.2f}" x2="{x + d:.2f}" y2="{y - d:.2f}" stroke="#111" stroke-width="2.5"/>')
         for z0 in self.zeros:
             x, y = self.fx(z0.real), self.fy(z0.imag)
             self.items.append(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="5.6" fill="white" stroke="#111" stroke-width="2.3"/>')
@@ -330,6 +341,14 @@ def _bp(x, text):
 
 
 SPECS = {
+    201404: dict(poles=[0, -1, -1], zeros=[-4], window=(-4.8, 2.2, -3.4, 3.4),
+        asymptotes=[(90, '', 1), (270, '', 1)],
+        labels=[(-4, 0, '−4', 0, 25, 'middle'), (-1, 0, '−1（二重）', -8, 25, 'middle'),
+                (-3 + math.sqrt(7), 0, 'd≈−0.354', -4, -16, 'end'),
+                (1, 0, 'σa=1', 8, 22, 'start'),
+                (1, 2.75, '90°', 22, 5, 'middle'), (1, -2.75, '−90°', 26, 5, 'middle'),
+                (0, math.sqrt(2), 'j√2', -11, -3, 'end'), (0, -math.sqrt(2), '−j√2', -11, 12, 'end')],
+        dots=[(-3 + math.sqrt(7), 0), (0, math.sqrt(2)), (0, -math.sqrt(2))], sigma=1, sigma_text=''),
     201603: dict(poles=[0, -1, -10], zeros=[], window=(-13, 4, -7.5, 7.5),
         asymptotes=[(60, '60°', -11 / 3), (300, '−60°', -11 / 3)],
         labels=[(-1, 0, '−1', 0, 25, 'middle'), (-10, 0, '−10', 0, 25, 'middle'),

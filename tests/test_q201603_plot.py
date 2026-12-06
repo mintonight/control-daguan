@@ -13,6 +13,7 @@ NS = {'s': 'http://www.w3.org/2000/svg'}
 # Open-loop plant for each question, transcribed independently from the stem.
 # The characteristic equation is A(s)+K B(s)=0 with A=poly(poles), B=poly(zeros).
 PLANTS = {
+    201404: ([0, -1, -1], [-4]),
     201603: ([0, -1, -10], []),
     201703: ([complex(-0.1, 0.995), complex(-0.1, -0.995)], [0]),
     201803: ([0, -1, -2], []),
