@@ -62,24 +62,26 @@ test('202502 independent exact output bands remain distinct from the learner-fac
   assert.ok(row.notes.includes('4.13'));
 });
 
-test('202604 exact Bode crossings differ from asymptote 1 and added integrator makes the uncompensated loop unstable', () => {
-  const row = q(202604), w0 = readNumber(row.answer, /\\omega_\{cb\}\\approx([\d.]+)/), wi = readNumber(row.answer, /\\omega_\{ci\}\\approx([\d.]+)/);
-  close(w0, Math.sqrt((Math.sqrt(5)-1)/2), .0005);
-  const exactWi=bisect(w=>1/(w*w*Math.hypot(1,w))-1);close(wi,exactWi,.0005);
-  const pb = readNumber(row.answer, /\\gamma_b\\approx([\d.]+)/), pi = readNumber(row.answer, /\\gamma_i\\approx(-?[\d.]+)/);
-  close(pb, 90 - Math.atan(w0) * 180 / Math.PI, .05); close(pi, -Math.atan(wi) * 180 / Math.PI, .05);
-  close(-10 * Math.log10(2), -3.010299956639812);
+test('202604 asymptotic Bode crossings stay at 1 with +/-45 degree phase margins and added integrator makes the uncompensated loop unstable', () => {
+  const row = q(202604);
+  const w1 = readNumber(row.answer, /\\omega_\{c1\}=(\d+)/), w2 = readNumber(row.answer, /\\omega_\{c2\}=(\d+)/);
+  close(w1, 1); close(w2, 1);
+  assert.ok(row.answer.includes('+45^\\circ')); assert.ok(row.answer.includes('-45^\\circ'));
   assert.ok(routh([1, 1, 1]).every(v => v > 0));
   const signs = routh([1, 1, 0, 1]); assert.equal(signs.slice(1).filter((v, i) => v * signs[i] < 0).length, 2);
-  assert.ok(row.explanation.includes('稳定前提'));
+  assert.ok(row.explanation.includes('闭环稳定的前提'));
 });
 
 test('202604 published two-stage proper lead has a unique unity crossing, >=40 degree phase margin and stable fifth-order closed loop', () => {
-  const row = q(202604), z = readNumber(row.answer, /T_z=([\d.]+)/), p = 1/readNumber(row.answer, /T_p=\\frac\{1\}\{(\d+)\}/);
-  close(z, 1.5);close(p,1/6);
-  const crossing=bisect(w=>gain(w,z,p)-1);close(gain(crossing,z,p),1);
-  const pm = margin(crossing,z,p), reported = readNumber(row.answer, /\\gamma_c\\approx([\d.]+)/);
-  close(crossing,2.0103717365739517);close(pm,42.7061599505346);close(pm,reported,.05);assert.ok(pm>=40);
+  const row = q(202604), match = row.answer.match(/\\frac\{1\+([\d.]+)s\}\{1\+([\d.]+)s\}/);
+  assert.ok(match);
+  const z = Number(match[1]), p = Number(match[2]);
+  close(z, 1.44); close(p, 0.16);
+  const wm = 1 / Math.sqrt(z * p), pmAsymp = margin(wm, z, p), reported = readNumber(row.answer, /\\gamma'=.*?\\approx\s*([\d.]+)\^\\circ/);
+  close(pmAsymp, reported, .1); assert.ok(pmAsymp >= 40);
+  const crossing = bisect(w => gain(w, z, p) - 1); close(gain(crossing, z, p), 1);
+  const pmExact = margin(crossing, z, p);
+  assert.ok(pmExact >= 40);
   const characteristic = [p * p, p * p + 2 * p, 1 + 2 * p, 1 + z * z, 2 * z, 1];
   assert.ok(routh(characteristic).every(v => v > 0));
   for (const w of [.01, .1, 1, 2, 10, 100]) {

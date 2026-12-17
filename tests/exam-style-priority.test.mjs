@@ -22,13 +22,16 @@ test('202502 main teaches the labelled 5percent dominant-pole hand estimate, not
  const residual=t=>(b*Math.exp(-a*t)-a*Math.exp(-b*t))/(b-a),exact=bisect(t=>residual(t)-.05);
  close(exact,4.127902579255095,1e-8);assert.ok(residual(approx)>.05);assert.ok(q.notes.includes('4.13'));
 });
-test('202604 hand-rounded two-lead design meets actual crossover, phase margin and all-order Routh stability',()=>{
- const q=question(202604),text=q.answer+q.explanation;assert.ok(text.includes('\\alpha=9'));assert.ok(text.includes('T=\\frac16'));assert.ok(text.includes('103.4'));
- const z=Number(q.answer.match(/T_z=([\d.]+)/)[1]);const p=1/Number(q.answer.match(/T_p=\\frac\{1\}\{(\d+)\}/)[1]);
+test('202604 exam-style asymptotic two-lead design meets crossover, phase margin and all-order Routh stability',()=>{
+ const q=question(202604),text=q.answer+q.explanation;assert.ok(text.includes('\\alpha=9'));assert.ok(text.includes('\\omega_{c1}=1'));assert.ok(text.includes('\\omega_{c2}=1'));assert.ok(text.includes('+45^\\circ'));assert.ok(text.includes('-45^\\circ'));
+ const match=q.answer.match(/\\frac\{1\+([\d.]+)s\}\{1\+([\d.]+)s\}/);assert.ok(match);
+ const z=Number(match[1]),p=Number(match[2]);close(z,1.44);close(p,0.16);
+ const wm=1/Math.sqrt(z*p),pmAsymp=(-Math.atan(wm)+2*Math.atan(z*wm)-2*Math.atan(p*wm))*180/Math.PI;
+ assert.ok(Math.abs(wm-2.08)<.01);assert.ok(pmAsymp>=40);
  const gain=w=>(1+(z*w)**2)/((1+(p*w)**2)*w*w*Math.hypot(1,w)),w=bisect(w=>gain(w)-1);
  const pm=(-Math.atan(w)+2*Math.atan(z*w)-2*Math.atan(p*w))*180/Math.PI;
- close(w,2.0103717365739517);close(pm,42.7061599505346);assert.ok(pm>=40);assert.ok(Math.abs(w-2.01)<.005);assert.ok(Math.abs(pm-42.7)<.05);
- const coefficients=[p*p,p*p+2*p,1+2*p,1+z*z,2*z,1].map(x=>x*36);assert.deepEqual(coefficients.map(x=>Math.round(x)),[1,13,48,117,108,36]);
+ assert.ok(pm>=40);assert.ok(pmAsymp>=41&&pmAsymp<=43);
+ const coefficients=[p*p,p*p+2*p,1+2*p,1+z*z,2*z,1];
  const rows=Array.from({length:6},()=>[0,0,0]);rows[0]=coefficients.filter((_,i)=>i%2===0);rows[1]=coefficients.filter((_,i)=>i%2===1);
  for(let i=2;i<6;i++)for(let j=0;j<2;j++)rows[i][j]=(rows[i-1][0]*rows[i-2][j+1]-rows[i-2][0]*rows[i-1][j+1])/rows[i-1][0];assert.ok(rows.every(r=>r[0]>0));
 });
